@@ -24,6 +24,7 @@
     <div class="form-group">
         <label>密码 <span>*</span></label>
         <input type="password" id="password" placeholder="请设置密码" required>
+        <div class="pwd-strength" id="pwdStrength"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><span class="label" id="pwdStrengthLabel">请输入密码</span></div>
     </div>
     <div class="form-group">
         <label>性别 <span>*</span></label>
@@ -69,24 +70,9 @@
   </div>
 </div>
 
+<script src="scripts/app.js"></script>
 <script>
-    function getContextPath() {
-        const path = window.location.pathname;
-        const secondSlash = path.indexOf('/', 1);
-        return secondSlash === -1 ? '' : path.substring(0, secondSlash);
-    }
-    const basePath = getContextPath();
-
-    const body = document.body;
-    const bgImage = window.getComputedStyle(body).backgroundImage;
-    const match = bgImage.match(/url\(["']?([^"')]+)["']?\)/);
-    if (match && match[1]) {
-        let imgPath = match[1];
-        if (!imgPath.startsWith('http') && !imgPath.startsWith('//')) {
-            imgPath = imgPath.replace(/^\//, '');
-            body.style.backgroundImage = `url('${basePath}/${imgPath}')`;
-        }
-    }
+    setRandomBg();
 
     document.querySelector('.ui-help a').href = basePath + '/login.html';
 
@@ -112,6 +98,15 @@
       if (e.target.getAttribute('data-close') === 'true') closeAlert();
     });
 
+    // 密码强度实时检测
+    document.getElementById('password').addEventListener('input', function() {
+      var strength = checkPwdStrength(this.value);
+      var bars = document.querySelectorAll('#pwdStrength .bar');
+      bars.forEach(function(b, i) { b.classList.toggle('active', i < strength.level); b.style.setProperty('--bar-color', strength.color); });
+      document.getElementById('pwdStrengthLabel').textContent = strength.text;
+      document.getElementById('pwdStrengthLabel').style.color = strength.color;
+    });
+
     document.getElementById('registerForm').addEventListener('submit', function(e) {
         e.preventDefault();
 
@@ -128,6 +123,10 @@
         if (!stuId || !name || !account || !password || !hobby || !phone ||
             !securityQuestion || !securityAnswer) {
             showAlert('请填写完整信息');
+            return;
+        }
+        if (password.length < 6) {
+            showAlert('密码长度不能少于6位');
             return;
         }
 

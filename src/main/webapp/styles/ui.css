@@ -1047,3 +1047,117 @@ body { --card: rgba(255, 255, 255, 0.60); --muted: var(--text-secondary); --prim
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
 }
+
+/* ============================================================
+   全局 Toast 提示
+   ============================================================ */
+.toast-global {
+  display: none;
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xl);
+  padding: 16px 28px;
+  text-align: center;
+  min-width: 240px;
+  max-width: 420px;
+  animation: popIn 0.25s ease-out;
+  cursor: pointer;
+}
+.toast-global.show { display: block; }
+.toast-global h3 { margin: 0 0 4px; font-size: 15px; color: var(--text); }
+.toast-global p { margin: 0; font-size: 13px; color: var(--text-secondary); }
+
+/* ============================================================
+   全局 Loading 覆盖层
+   ============================================================ */
+.loading-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+}
+.loading-overlay .loading-spinner {
+  background: var(--card-solid);
+  border-radius: var(--radius);
+  padding: 32px 40px;
+  text-align: center;
+  box-shadow: var(--shadow-xl);
+  animation: popIn 0.2s ease-out;
+}
+.loading-overlay .spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 12px;
+}
+.loading-overlay p { margin: 0; font-size: 14px; color: var(--text-secondary); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   密码强度指示器
+   ============================================================ */
+.pwd-strength {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+.pwd-strength .bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  transition: background 0.3s;
+}
+.pwd-strength .bar.active { background: var(--bar-color, #9ca3af); }
+.pwd-strength .label { font-size: 12px; color: var(--text-muted); margin-left: auto; }
+
+/* ============================================================
+   验证码区域
+   ============================================================ */
+.captcha-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.captcha-row input { flex: 1; }
+.captcha-question {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-light);
+  border: 1px solid var(--brand-border);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--brand);
+  min-width: 80px;
+  text-align: center;
+  user-select: none;
+}
+
+/* ============================================================
+   移动端优化 (补充分辨率)
+   ============================================================ */
+@media (max-width: 600px) {
+  .toast-global { min-width: auto; max-width: 88vw; padding: 12px 16px; }
+  .loading-overlay .loading-spinner { padding: 24px 28px; }
+  .captcha-row { flex-direction: column; }
+  .captcha-question { min-width: 100%; }
+  .ui-table { font-size: 12px; }
+  .ui-table th, .ui-table td { padding: 6px 8px; }
+  .nav a { font-size: 11px; padding: 4px 10px; }
+  h2 { font-size: 18px; }
+}

@@ -36,3 +36,13 @@ build/
 
 ### Mac OS ###
 .DS_Store
+Thumbs.db
+
+# Temporary fix scripts
+fix_*.py
+scan_*.py
+find_*.py
+
+# Server temp
+tomcat.*/
+logs/
