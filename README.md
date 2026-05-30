@@ -1,5 +1,15 @@
 # 学生管理系统 (Student Management System)
 
+<div align="center">
+
+[🇨🇳 **中文**](#中文文档) &nbsp;|&nbsp; [🇺🇸 **English**](#english-document)
+
+</div>
+
+---
+
+## <span id="中文文档">📖 中文文档</span>
+
 基于 **Java 17 + Jakarta Servlet 6.0 + MyBatis 3.5 + Tomcat 10.1** 的全栈校园管理平台，提供学生、教师、管理员三端权限分离的教务管理功能。
 
 ---
@@ -123,3 +133,129 @@ mvnw.cmd clean compile exec:java
 ## 📜 许可证
 
 本项目仅供学习参考使用。
+
+---
+
+---
+
+## <span id="english-document">📖 English Document</span>
+
+A full-stack campus management platform built with **Java 17 + Jakarta Servlet 6.0 + MyBatis 3.5 + Tomcat 10.1**, featuring role-based access control for administrators, teachers, and students.
+
+---
+
+## ✨ Features
+
+### Roles & Permissions
+| Role | Access Scope |
+|------|-------------|
+| 👑 **Admin** | Full access: dashboard, student CRUD, class/semester management, exams/grades, attendance, homework, announcements, audit/login logs |
+| 👨‍🏫 **Teacher** | Grade entry/query, attendance, homework assignment, announcements, course schedule, grade trends |
+| 🎓 **Student** | Profile editing, course enrollment/drop, schedule, homework submission, grade viewing, announcements |
+
+### Core Modules
+- **Dashboard** — Student/teacher/class/course counts, average scores, pass rates, class rankings
+- **Student Management** — Add/delete/search/edit with pagination, Excel import/export
+- **Class/Semester Management** — Class creation, student transfers, semester switching
+- **Exam Management** — Create exams, grade entry (single + batch Excel import), score queries & rankings
+- **Attendance** — Filter by course/date, status markers (normal/late/absent/leave)
+- **Homework** — Teachers assign, students submit, submission status & scoring
+- **Course Selection** — Student enrollment/drop with capacity control
+- **Announcements** — Publish by role (all/students/teachers)
+- **Audit Log** — Operation history tracking
+- **Login Log** — Login time/IP/status records (Beijing time)
+- **Dark Mode** — Theme switching
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| **Frontend** | HTML5 + CSS3 + Vanilla JavaScript (no frameworks) |
+| **Backend** | Java 17, Jakarta Servlet 6.0 |
+| **ORM** | MyBatis 3.5.15 |
+| **Database** | MySQL 8.x |
+| **Server** | Apache Tomcat 10.1.34 (embedded) |
+| **Build** | Maven 3.x |
+| **Excel** | Apache POI 5.2.3 |
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- JDK 17+
+- MySQL 8.x
+- Maven 3.x
+
+### 1. Create Database
+```sql
+CREATE DATABASE IF NOT EXISTS test DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+### 2. Initialize Schema & Seed Data
+```bash
+mysql -u root -p test < src/main/resources/db/schema-new.sql
+mysql -u root -p test < src/main/resources/db/seed-data.sql
+```
+
+### 3. Configure Database Connection
+Edit database credentials in `src/main/resources/mybatis-config.xml` (default: root/123456).
+
+### 4. Start the Application
+```bash
+# Windows
+mvnw.cmd clean compile exec:java
+
+# Linux/Mac
+./mvnw clean compile exec:java
+```
+
+### 5. Access
+Open **http://localhost:8080/** in your browser.
+
+---
+
+## 🔑 Default Test Accounts
+
+| Role | Username | Password |
+|------|----------|----------|
+| Admin | `admin` | `123456` |
+| Teacher | `zhanggl` | `123456` |
+| Student | `2501332001` | `123456` |
+
+---
+
+## 📁 Project Structure
+
+```
+├── pom.xml                          # Maven build config
+├── mvnw / mvnw.cmd                  # Maven Wrapper
+├── README.md
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/
+│   │   │   ├── TomcatLauncher.java  # Embedded Tomcat launcher
+│   │   │   ├── entity/              # Entity classes (User, Grade, Course...)
+│   │   │   ├── mapper/              # MyBatis mapper interfaces
+│   │   │   ├── servlet/             # Servlet controllers
+│   │   │   └── util/                # Utilities (MyBatisUtil, PasswordUtil)
+│   │   ├── resources/
+│   │   │   ├── mybatis-config.xml   # MyBatis global config
+│   │   │   ├── com/example/mapper/  # MyBatis XML mappings
+│   │   │   └── db/                  # SQL scripts
+│   │   └── webapp/
+│   │       ├── *.html               # 27+ frontend pages
+│   │       ├── styles/ui.css        # Style system (dark mode support)
+│   │       ├── img/                 # Background images
+│   │       └── WEB-INF/web.xml      # Web deployment descriptor
+│   └── test/java/                   # Test code
+└── target/                          # Build output
+```
+
+---
+
+## 📜 License
+
+This project is for educational reference only.
