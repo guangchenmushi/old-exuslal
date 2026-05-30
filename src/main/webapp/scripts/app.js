@@ -125,3 +125,45 @@ function setRandomBg() {
   const picked = imgs[Math.floor(Math.random() * imgs.length)];
   document.body.style.backgroundImage = `url('${CTX}/img/${picked}')`;
 }
+
+// ========== 前端路由守卫 ==========
+// 调用方式：routeGuard({ roles: ['admin','teacher'], redirect: '/login.html' })
+function routeGuard(options) {
+  const opts = options || {};
+  const allowedRoles = opts.roles || [];
+  const redirectUrl = opts.redirect || CTX + '/login.html';
+  const denyUrl = opts.deny || CTX + '/index.html';
+
+  fetch(CTX + '/checkLogin', { credentials: 'same-origin' })
+    .then(r => r.json())
+    .then(d => {
+      if (!d.loggedIn) {
+        window.location.href = redirectUrl;
+        return;
+      }
+      const role = (d.role || '').toLowerCase();
+      if (opts.roles && opts.roles.length > 0) {
+        const allowed = opts.roles.map(r => r.toLowerCase());
+        if (!allowed.includes(role)) {
+          showToast('权限不足', '你没有访问此页面的权限');
+          setTimeout(() => { window.location.href = denyUrl; }, 1500);
+        }
+      }
+      // 如果定义了回调
+      if (opts.callback) opts.callback(d);
+    })
+    .catch(() => {
+      window.location.href = redirectUrl;
+    });
+}
+
+// ========== 页面角色权限控制 ==========
+// 用法：在导航链接上添加 data-role="admin" 等属性
+function applyRoleVisibility(role) {
+  const lower = (role || '').toLowerCase();
+  document.querySelectorAll('[data-role]').forEach(el => {
+    const roles = el.getAttribute('data-role').split(' ');
+    const visible = roles.some(r => r.toLowerCase() === lower);
+    el.style.display = visible ? '' : 'none';
+  });
+}
