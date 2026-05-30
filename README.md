@@ -1,0 +1,130 @@
+# 学生管理系统 (Student Management System)
+
+基于 **Java 17 + Jakarta Servlet 6.0 + MyBatis 3.5 + Tomcat 10.1** 的全栈校园管理平台，提供学生、教师、管理员三端权限分离的教务管理功能。
+
+---
+
+## ✨ 功能特性
+
+### 角色与权限
+| 角色 | 权限范围 |
+|------|---------|
+| 👑 **管理员** | 全部功能：数据统计、学生管理（增删改查）、班级/学期管理、考试/成绩管理、考勤、作业、公告、审计/登录日志 |
+| 👨‍🏫 **教师** | 成绩录入/查询、考勤管理、作业布置、公告查看、课程表、成绩趋势统计 |
+| 🎓 **学生** | 修改资料、选课/退课、课程表、作业提交、成绩查看、公告查看 |
+
+### 核心模块
+- **数据统计仪表盘** — 学生/教师/班级/课程总数、平均分/及格率、班级排名、选课人数
+- **学生管理** — 添加/删除/查询/编辑/搜索/分页，支持 Excel 导入导出
+- **班级/学期管理** — 班级创建与转班、学期切换
+- **考试管理** — 创建考试、成绩录入（单个+批量Excel导入）、成绩查询与排名
+- **考勤管理** — 按课程/日期查询，状态标记（正常/迟到/缺勤/请假）
+- **作业管理** — 教师发布作业、学生提交、查看提交状态与评分
+- **选课系统** — 学生选课/退课、容量控制
+- **公告系统** — 按角色发布（全体/学生/教师）
+- **审计日志** — 操作行为记录
+- **登录日志** — 登录时间/IP/状态记录（北京时间）
+- **深色模式** — 明暗主题切换
+
+---
+
+## 🛠️ 技术栈
+
+| 层级 | 技术 |
+|------|------|
+| **前端** | 纯 HTML5 + CSS3 + 原生 JavaScript（无框架） |
+| **后端** | Java 17, Jakarta Servlet 6.0 |
+| **ORM** | MyBatis 3.5.15 |
+| **数据库** | MySQL 8.x |
+| **服务器** | Apache Tomcat 10.1.34（嵌入式） |
+| **构建** | Maven 3.x |
+| **Excel** | Apache POI 5.2.3 |
+
+---
+
+## 🚀 快速开始
+
+### 前置要求
+- JDK 17+
+- MySQL 8.x
+- Maven 3.x
+
+### 1. 创建数据库
+```sql
+CREATE DATABASE IF NOT EXISTS test DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+### 2. 初始化表结构与示例数据
+```bash
+# 方式一：直接运行项目附带的SQL脚本
+mysql -u root -p test < src/main/resources/db/schema-new.sql
+mysql -u root -p test < src/main/resources/db/seed-data.sql
+
+# 方式二：项目启动时会自动检查并建表
+```
+
+### 3. 配置数据库连接
+在 `src/main/resources/mybatis-config.xml` 中修改数据库连接信息（默认 root/123456）。
+
+### 4. 启动项目
+```bash
+# Windows
+mvnw.cmd clean compile exec:java
+
+# Linux/Mac
+./mvnw clean compile exec:java
+```
+
+### 5. 访问系统
+打开浏览器访问 **http://localhost:8080/**
+
+---
+
+## 🔑 默认测试账号
+
+| 角色 | 账号 | 密码 |
+|------|------|------|
+| 管理员 | `admin` | `123456` |
+| 教师 | `zhanggl` | `123456` |
+| 学生 | `2501332001` | `123456` |
+
+---
+
+## 📁 项目结构
+
+```
+├── pom.xml                          # Maven 构建配置
+├── mvnw / mvnw.cmd                  # Maven Wrapper
+├── README.md
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/
+│   │   │   ├── TomcatLauncher.java  # 嵌入式 Tomcat 启动器
+│   │   │   ├── entity/              # 实体类 (User, Grade, Course...)
+│   │   │   ├── mapper/              # MyBatis Mapper 接口
+│   │   │   ├── servlet/             # Servlet 控制器
+│   │   │   └── util/                # 工具类 (MyBatisUtil, PasswordUtil)
+│   │   ├── resources/
+│   │   │   ├── mybatis-config.xml   # MyBatis 全局配置
+│   │   │   ├── com/example/mapper/  # MyBatis XML 映射
+│   │   │   └── db/                  # SQL 脚本 (建表、示例数据)
+│   │   └── webapp/
+│   │       ├── *.html               # 27+ 前端页面
+│   │       ├── styles/ui.css        # 样式系统 (支持深色模式)
+│   │       ├── img/                 # 背景图片
+│   │       └── WEB-INF/web.xml      # Web 部署描述符
+│   └── test/java/                   # 测试代码
+└── target/                          # 编译输出
+```
+
+---
+
+## 🧪 测试
+
+项目已通过多角色全功能遍历测试，覆盖管理员/教师/学生三端所有页面与功能按钮。详细测试报告见 `测试报告_2026-05-30.md`。
+
+---
+
+## 📜 许可证
+
+本项目仅供学习参考使用。
