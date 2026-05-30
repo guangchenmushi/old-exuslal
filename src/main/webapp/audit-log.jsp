@@ -15,7 +15,7 @@ body::before{content:'';position:fixed;inset:0;background:rgba(15,23,42,.25);z-i
 <div class="back-section"><a href="index.jsp" class="back-home">返回主页</a></div>
 <h2>操作审计日志</h2>
 <table id="logTable" class="ui-table">
-<thead><tr><th>操作时间</th><th>操作人</th><th>操作</th><th>详情</th></tr></thead>
+<thead><tr><th>操作时间</th><th>操作人</th><th>进行的操作</th></tr></thead>
 <tbody></tbody>
 </table>
 </div>
@@ -60,9 +60,9 @@ function loadLogs(){
     if(!d.success)return;
     let h='';
     d.data.forEach(l=>{
-      h+=`<tr><td>${l.time||''}</td><td>${l.operatorAccount||''}</td><td>${l.action||''}</td><td>${l.target||''}</td><td>${l.detail||''}</td></tr>`;
+      h+=`<tr><td>${l.time||''}</td><td>${l.operatorAccount||''}</td><td>${l.action||''}</td></tr>`;
     });
-    document.querySelector('#logTable tbody').innerHTML=h||'<tr><td colspan="5">密码登录</td></tr>';
+    document.querySelector('#logTable tbody').innerHTML=h||'<tr><td colspan="3">暂无数据</td></tr>';
   });
 }
 checkLogin();

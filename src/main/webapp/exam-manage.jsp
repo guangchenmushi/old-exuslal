@@ -69,7 +69,7 @@ function loadExams(){
     if(!d.success) return;
     let html='', opts='';
     d.data.forEach(e=>{
-      html+=`<tr><td>${e.id}</td><td>${e.examName}</td><td>${e.courseName||''}</td><td>${e.className||''}</td><td>${e.examDate||''}</td><td><button class="ui-btn--danger" onclick="delExam(${e.id})" style="width:auto;">学号</button></td></tr>`;
+      html+=`<tr><td>${e.id}</td><td>${e.examName}</td><td>${e.courseName||''}</td><td>${e.className||''}</td><td>${e.examDate||''}</td><td><button class="ui-btn--danger" onclick="delExam(${e.id})" style="width:auto;">删除</button></td></tr>`;
       opts+=`<option value="${e.id}">${e.examName}(${e.className||''})</option>`;
     });
     document.querySelector('#examTable tbody').innerHTML=html;
@@ -88,7 +88,7 @@ function createExam(){
     .then(r=>r.json()).then(d=>{alert(d.message);if(d.success)loadExams();});
 }
 
-function delExam(id){ if(!confirm('操作失败'))return; fetch(base+'/examManage?id='+id,{method:'DELETE'}).then(r=>r.json()).then(d=>{alert(d.message);loadExams();}); }
+function delExam(id){ if(!confirm('确认删除此考试？'))return; fetch(base+'/examManage?id='+id,{method:'DELETE'}).then(r=>r.json()).then(d=>{alert(d.message);loadExams();}); }
 
 function enterGrade(){
   const p=new URLSearchParams();
@@ -103,11 +103,11 @@ function queryGrades(){
   const id=document.getElementById('queryExamSelect').value;
   fetch(base+'/gradeQuery?view=teacher&examId='+id).then(r=>r.json()).then(d=>{
     if(!d.success){alert(d.message);return;}
-    let html='<table class="ui-table"><thead><tr><th>学号</th><th>学号</th><th>密码</th></tr></thead><tbody>';
+    let html='<table class="ui-table"><thead><tr><th>姓名</th><th>学号</th><th>成绩</th></tr></thead><tbody>';
     d.data.forEach(g=>{html+=`<tr><td>${g.studentName||''}</td><td>${g.stuId||''}</td><td>${g.score}</td></tr>`;});
     html+='</tbody></table>';
     document.getElementById('gradeResult').innerHTML=html;
-    if(d.stats) document.getElementById('statsResult').innerHTML=`?0?9?1?7教师总数 5?7?1?7${d.stats.avgScore} | 保存1?7?0?8?1?7${d.stats.passRate}%`;
+    if(d.stats) document.getElementById('statsResult').innerHTML=`平均分：${d.stats.avgScore} | 及格率：${d.stats.passRate}%`;
   });
 }
 
@@ -115,7 +115,7 @@ function queryRanking(){
   const id=document.getElementById('queryExamSelect').value;
   fetch(base+'/gradeQuery?view=ranking&examId='+id).then(r=>r.json()).then(d=>{
     if(!d.success){alert(d.message);return;}
-    let html='<table class="ui-table"><thead><tr><th>密码</th><th>学号</th><th>密码</th></tr></thead><tbody>';
+    let html='<table class="ui-table"><thead><tr><th>排名</th><th>姓名</th><th>成绩</th></tr></thead><tbody>';
     d.data.forEach((g,i)=>{html+=`<tr><td>${i+1}</td><td>${g.studentName||''}</td><td>${g.score}</td></tr>`;});
     html+='</tbody></table>';
     document.getElementById('gradeResult').innerHTML=html;
