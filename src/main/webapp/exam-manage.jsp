@@ -1,4 +1,4 @@
-<title>考试与成绩管理</title><%@page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"%>
+<%@page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" isELIgnored="true"%>
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -16,24 +16,24 @@
 
 <h3></h3>
 <div class="ui-bar">
-  <input id="examName" placeholder="" style="flex:2;">
-  <select id="courseSelect" style="flex:1;"><option value="">请选择7</option></select>
-  <select id="classSelect" style="flex:1;"><option value="">考试列表</option></select>
+  <input id="examName" placeholder="考试名称" style="flex:2;">
+  <select id="courseSelect" style="flex:1;"><option value="">请选择课程</option></select>
+  <select id="classSelect" style="flex:1;"><option value="">请选择班级</option></select>
   <input id="examDate" type="date" style="flex:1;">
   <button class="ui-btn" onclick="createExam()" style="width:auto;">确认</button>
 </div>
 
 <h3>考试名称</h3>
 <table id="examTable" class="ui-table">
-<thead><tr><th>ID</th><th></th><th>考试</th><th>班级</th><th>密码</th><th>密码</th></tr></thead>
+<thead><tr><th>ID</th><th>考试名称</th><th>课程</th><th>班级</th><th>日期</th><th>操作</th></tr></thead>
 <tbody></tbody>
 </table>
 
 <h3 style="margin-top:25px;">创建考试</h3>
 <div class="ui-bar">
   <select id="gradeExamSelect" style="flex:1;"><option value="">选择</option></select>
-  <input id="studentAccount" placeholder="学号账号" style="flex:1;">
-  <input id="score" placeholder="密码" type="number" step="0.5" style="flex:1;">
+  <input id="studentAccount" placeholder="学号/账号" style="flex:1;">
+  <input id="score" placeholder="成绩" type="number" step="0.5" style="flex:1;">
   <button class="ui-btn" onclick="enterGrade()" style="width:auto;">确认</button>
 </div>
 

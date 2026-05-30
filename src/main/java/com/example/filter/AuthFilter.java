@@ -14,18 +14,16 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 /**
- * 越权拦截器：防止学生通过修改URL参数访问他人数据
- * 拦截规则：
- * - /listStudents, /addStudent, /deleteStudent, /updateStudent → admin/teacher
- * - /importExcel, /exportExcel → 仅 admin
- * - /exam/*, /grade/*, /class/*, /audit/* → admin/teacher
- * - 学生只能访问自己的成绩
+ * 越权拦截器：防止学生通过修改URL参数访问他人数据 拦截规则： - /listStudents, /addStudent, /deleteStudent,
+ * /updateStudent → admin/teacher - /importExcel, /exportExcel → 仅 admin -
+ * /exam/*, /grade/*, /class/*, /audit/* → admin/teacher - 学生只能访问自己的成绩
  */
 @WebFilter("/*")
 public class AuthFilter implements Filter {
 
     @Override
-    public void init(FilterConfig filterConfig) {}
+    public void init(FilterConfig filterConfig) {
+    }
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
@@ -154,5 +152,6 @@ public class AuthFilter implements Filter {
     }
 
     @Override
-    public void destroy() {}
+    public void destroy() {
+    }
 }

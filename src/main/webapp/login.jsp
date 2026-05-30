@@ -1,4 +1,4 @@
-<%@page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"%><%
+<%@page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" isELIgnored="true"%><%
 HttpSession _sess = request.getSession(false);
 String _role = _sess != null ? (String) _sess.getAttribute("role") : null;
 String ctx = request.getContextPath();
