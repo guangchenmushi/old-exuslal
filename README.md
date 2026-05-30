@@ -42,9 +42,10 @@
 
 | 层级 | 技术 |
 |------|------|
-| **前端** | 纯 HTML5 + CSS3 + 原生 JavaScript（无框架） |
+| **前端** | JSP (Jakarta Server Pages) + CSS3 + 原生 JavaScript（无框架，`app.js` 共享工具库） |
 | **后端** | Java 17, Jakarta Servlet 6.0 |
 | **ORM** | MyBatis 3.5.15 |
+| **权限** | AuthFilter (`@WebFilter("/*")`) — 统一拦截静态资源/页面/API |
 | **数据库** | MySQL 8.x |
 | **服务器** | Apache Tomcat 10.1.34（嵌入式） |
 | **构建** | Maven 3.x |
@@ -119,9 +120,11 @@ mvnw.cmd clean compile exec:java
 │   │   │   ├── com/example/mapper/  # MyBatis XML 映射
 │   │   │   └── db/                  # SQL 脚本 (建表、示例数据)
 │   │   └── webapp/
-│   │       ├── *.html               # 27+ 前端页面
+│   │       ├── *.jsp               # 27+ JSP 页面（已从 .html 迁移）
+│   │       ├── scripts/app.js      # 全局 JS 工具库 (CTX, escHtml, routeGuard…)
 │   │       ├── styles/ui.css        # 样式系统 (支持深色模式)
-│   │       ├── img/                 # 背景图片
+│   │       ├── img/                 # 背景图片 (8 张随机切换)
+│   │       ├── WEB-INF/include/     # JSP 公共片段 (header/footer)
 │   │       └── WEB-INF/web.xml      # Web 部署描述符
 │   └── test/java/                   # 测试代码
 └── target/                          # 编译输出
@@ -172,9 +175,10 @@ A full-stack campus management platform built with **Java 17 + Jakarta Servlet 6
 
 | Layer | Technology |
 |-------|-----------|
-| **Frontend** | HTML5 + CSS3 + Vanilla JavaScript (no frameworks) |
+| **Frontend** | JSP (Jakarta Server Pages) + CSS3 + Vanilla JavaScript (shared `app.js`) |
 | **Backend** | Java 17, Jakarta Servlet 6.0 |
 | **ORM** | MyBatis 3.5.15 |
+| **Auth** | AuthFilter (`@WebFilter("/*")`) — unified static/page/API interception |
 | **Database** | MySQL 8.x |
 | **Server** | Apache Tomcat 10.1.34 (embedded) |
 | **Build** | Maven 3.x |
@@ -246,9 +250,11 @@ Open **http://localhost:8080/** in your browser.
 │   │   │   ├── com/example/mapper/  # MyBatis XML mappings
 │   │   │   └── db/                  # SQL scripts
 │   │   └── webapp/
-│   │       ├── *.html               # 27+ frontend pages
+│   │       ├── *.jsp               # 27+ JSP pages (migrated from .html)
+│   │       ├── scripts/app.js      # Shared JS utilities (CTX, escHtml, routeGuard…)
 │   │       ├── styles/ui.css        # Style system (dark mode support)
-│   │       ├── img/                 # Background images
+│   │       ├── img/                 # Background images (8 random)
+│   │       ├── WEB-INF/include/     # JSP shared fragments (header/footer)
 │   │       └── WEB-INF/web.xml      # Web deployment descriptor
 │   └── test/java/                   # Test code
 └── target/                          # Build output
