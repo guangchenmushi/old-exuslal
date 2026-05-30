@@ -97,7 +97,7 @@ checkLogin();
 <script>
   (function() {
     function setRandomBg() {
-      const images = ['12.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg', '19.jpg', '20.jpg'];
+      const images = ['12.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg'];
       const picked = images[Math.floor(Math.random() * images.length)];
       const path = window.location.pathname;
       const base = path.substring(0, path.indexOf('/', 1) === -1 ? 0 : path.indexOf('/', 1));

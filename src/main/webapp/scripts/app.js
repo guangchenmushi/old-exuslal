@@ -121,7 +121,7 @@ function generateCaptcha() {
 
 // ========== 设置随机背景 ==========
 function setRandomBg() {
-  const imgs = ['12.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg', '19.jpg', '20.jpg'];
+  const imgs = ['12.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg'];
   const picked = imgs[Math.floor(Math.random() * imgs.length)];
   document.body.style.backgroundImage = `url('${CTX}/img/${picked}')`;
 }

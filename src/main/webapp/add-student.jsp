@@ -82,7 +82,7 @@
     const basePath = getContextPath();
 
     function setRandomBackground() {
-      const images = ['12.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg', '19.jpg', '20.jpg'];
+      const images = ['12.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg'];
       const picked = images[Math.floor(Math.random() * images.length)];
       document.body.style.backgroundImage = `url('${basePath}/img/${picked}')`;
     }
