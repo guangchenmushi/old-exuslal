@@ -42,6 +42,7 @@ Thumbs.db
 fix_*.py
 scan_*.py
 find_*.py
+convert_jsp.py
 
 # Server temp
 tomcat.*/
