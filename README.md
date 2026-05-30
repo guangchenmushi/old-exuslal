@@ -96,8 +96,8 @@ mvnw.cmd clean compile exec:java
 | 角色 | 账号 | 密码 |
 |------|------|------|
 | 管理员 | `admin` | `123456` |
-| 教师 | `zhanggl` | `123456` |
-| 学生 | `2501332001` | `123456` |
+| 教师 | `teacher00` | `123456` |
+| 学生 | `2501330000` | `123456` |
 
 ---
 
@@ -226,8 +226,8 @@ Open **http://localhost:8080/** in your browser.
 | Role | Username | Password |
 |------|----------|----------|
 | Admin | `admin` | `123456` |
-| Teacher | `zhanggl` | `123456` |
-| Student | `2501332001` | `123456` |
+| Teacher | `teacher00` | `123456` |
+| Student | `2501330000` | `123456` |
 
 ---
 
