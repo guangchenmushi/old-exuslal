@@ -82,7 +82,7 @@
     const basePath = getContextPath();
 
     function setRandomBackground() {
-      const images = ['12.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg'];
+      const images = ['12.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg', '19.jpg', '20.jpg'];
       const picked = images[Math.floor(Math.random() * images.length)];
       document.body.style.backgroundImage = `url('${basePath}/img/${picked}')`;
     }
@@ -93,20 +93,20 @@
             .then(res => res.json())
             .then(data => {
               if (!data.loggedIn) {
-                window.location.href = basePath + '/login.html';
+                window.location.href = basePath + '/login.jsp';
                 return;
               }
               const role = (data.role || '').toLowerCase();
               if (role !== 'admin') {
                 showAlert('你没有添加学生的权限');
                 setTimeout(function() {
-                  window.location.href = basePath + '/index.html';
+                  window.location.href = basePath + '/index.jsp';
                 }, 1200);
               }
             })
             .catch(err => {
               console.error(err);
-              window.location.href = basePath + '/login.html';
+              window.location.href = basePath + '/login.jsp';
             });
 
     const stuId = document.getElementById('stuId');

@@ -295,13 +295,13 @@
             .then(res => res.json())
             .then(data => {
               if (!data.loggedIn) {
-                window.location.href = basePath + '/login.html';
+                window.location.href = basePath + '/login.jsp';
               } else {
                 applyRolePermissions(data.role || 'student');
                 if (!canManage(currentRole)) {
                   showAlert('你没有管理学生的权限');
                   setTimeout(function() {
-                    window.location.href = basePath + '/index.html';
+                    window.location.href = basePath + '/index.jsp';
                   }, 1200);
                   return;
                 }
@@ -310,7 +310,7 @@
               }
             })
             .catch(() => {
-              window.location.href = basePath + '/login.html';
+              window.location.href = basePath + '/login.jsp';
             });
 
     function fetchStudents() {

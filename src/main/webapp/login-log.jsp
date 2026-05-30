@@ -8,7 +8,7 @@
 <script>
 const base=window.location.pathname.substring(0,window.location.pathname.indexOf('/',1));
 fetch(base+'/checkLogin',{credentials:'same-origin'}).then(r=>r.json()).then(d=>{
-  if(!d.loggedIn||(d.role||'').toLowerCase()!=='admin'){window.location.href=base+'/login.html';}
+  if(!d.loggedIn||(d.role||'').toLowerCase()!=='admin'){window.location.href=base+'/login.jsp';}
   loadLogs();
 });
 function loadLogs(){
@@ -21,5 +21,5 @@ function loadLogs(){
   });
 }
 </script>
-<script>(function(){const imgs=['12.jpg','14.jpg','15.jpg','16.jpg','17.jpg','18.jpg'];const p=window.location.pathname;const b=p.substring(0,p.indexOf('/',1)===-1?0:p.indexOf('/',1));document.body.style.backgroundImage="url('"+b+"/img/"+imgs[Math.floor(Math.random()*imgs.length)]+"')";})();
+<script>(function(){const imgs=['12.jpg','14.jpg','15.jpg','16.jpg','17.jpg','18.jpg','19.jpg','20.jpg'];const p=window.location.pathname;const b=p.substring(0,p.indexOf('/',1)===-1?0:p.indexOf('/',1));document.body.style.backgroundImage="url('"+b+"/img/"+imgs[Math.floor(Math.random()*imgs.length)]+"')";})();
 </script></body></html>

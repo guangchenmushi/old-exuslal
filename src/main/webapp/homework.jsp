@@ -32,7 +32,7 @@
 const base=window.location.pathname.substring(0,window.location.pathname.indexOf('/',1));
 let currentRole='',currentClassId=null,currentAccount='';
 fetch(base+'/checkLogin',{credentials:'same-origin'}).then(r=>r.json()).then(d=>{
-  if(!d.loggedIn){window.location.href=base+'/login.html';return;}
+  if(!d.loggedIn){window.location.href=base+'/login.jsp';return;}
   currentRole=(d.role||'').toLowerCase();
   currentClassId=d.classId;
   currentAccount=d.account||'';
@@ -98,5 +98,5 @@ function createHw(){
   fetch(base+'/homework',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p}).then(r=>r.json()).then(d=>{alert(d.message);if(d.success)loadHomework();});
 }
 </script>
-<script>(function(){const imgs=['12.jpg','14.jpg','15.jpg','16.jpg','17.jpg','18.jpg'];const p=window.location.pathname;const b=p.substring(0,p.indexOf('/',1)===-1?0:p.indexOf('/',1));document.body.style.backgroundImage="url('"+b+"/img/"+imgs[Math.floor(Math.random()*imgs.length)]+"')";})();
+<script>(function(){const imgs=['12.jpg','14.jpg','15.jpg','16.jpg','17.jpg','18.jpg','19.jpg','20.jpg'];const p=window.location.pathname;const b=p.substring(0,p.indexOf('/',1)===-1?0:p.indexOf('/',1));document.body.style.backgroundImage="url('"+b+"/img/"+imgs[Math.floor(Math.random()*imgs.length)]+"')";})();
 </script></body></html>

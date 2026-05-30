@@ -121,18 +121,18 @@ function generateCaptcha() {
 
 // ========== 设置随机背景 ==========
 function setRandomBg() {
-  const imgs = ['12.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg'];
+  const imgs = ['12.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg', '19.jpg', '20.jpg'];
   const picked = imgs[Math.floor(Math.random() * imgs.length)];
   document.body.style.backgroundImage = `url('${CTX}/img/${picked}')`;
 }
 
 // ========== 前端路由守卫 ==========
-// 调用方式：routeGuard({ roles: ['admin','teacher'], redirect: '/login.html' })
+// 调用方式：routeGuard({ roles: ['admin','teacher'], redirect: '/login.jsp' })
 function routeGuard(options) {
   const opts = options || {};
   const allowedRoles = opts.roles || [];
-  const redirectUrl = opts.redirect || CTX + '/login.html';
-  const denyUrl = opts.deny || CTX + '/index.html';
+  const redirectUrl = opts.redirect || CTX + '/login.jsp';
+  const denyUrl = opts.deny || CTX + '/index.jsp';
 
   fetch(CTX + '/checkLogin', { credentials: 'same-origin' })
     .then(r => r.json())

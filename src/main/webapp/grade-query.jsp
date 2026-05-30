@@ -66,10 +66,10 @@ function checkLogin(){
   fetch(base+'/checkLogin',{credentials:'same-origin'})
     .then(r=>r.json())
     .then(d=>{
-      if(!d.loggedIn){window.location.href=base+'/login.html';return;}
+      if(!d.loggedIn){window.location.href=base+'/login.jsp';return;}
       applyRolePermissions(d.role);
       if(guardPage({allowedRoles:['admin','teacher'],role:d.role})){loadExams();}
-    }).catch(()=>{window.location.href=base+'/login.html';});
+    }).catch(()=>{window.location.href=base+'/login.jsp';});
 }
 function loadExams(){
   fetch(base+'/examManage').then(r=>r.json()).then(d=>{
@@ -179,7 +179,7 @@ checkLogin();
 <script>
   (function() {
     function setRandomBg() {
-      const images = ['12.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg'];
+      const images = ['12.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg', '19.jpg', '20.jpg'];
       const picked = images[Math.floor(Math.random() * images.length)];
       const path = window.location.pathname;
       const base = path.substring(0, path.indexOf('/', 1) === -1 ? 0 : path.indexOf('/', 1));

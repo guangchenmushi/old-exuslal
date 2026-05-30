@@ -66,7 +66,7 @@
         }
     }
 
-    document.querySelector('.ui-help a').href = basePath + '/login.html';
+    document.querySelector('.ui-help a').href = basePath + '/login.jsp';
 
     const alertModal = document.getElementById('alertModal');
     const alertText = document.getElementById('alertText');
@@ -122,7 +122,7 @@
             .then(data => {
                 if (data.success) {
                     showAlert('密码重置成功', () => {
-                        window.location.href = basePath + '/login.html';
+                        window.location.href = basePath + '/login.jsp';
                     });
                 } else {
                     showAlert(data.message || '操作失败');

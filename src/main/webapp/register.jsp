@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>注册</title>
-    <link rel="stylesheet" href="styles/ui.css">
+    <link rel="stylesheet" href="<%=request.getContextPath()%>/styles/ui.css">
 </head>
 <body class="ui-page page-register">
 <form id="registerForm" class="ui-card ui-fade-in">
@@ -71,11 +71,9 @@
   </div>
 </div>
 
-<script src="scripts/app.js"></script>
+<script src="<%=request.getContextPath()%>/scripts/app.js"></script>
 <script>
     setRandomBg();
-
-    document.querySelector('.ui-help a').href = basePath + '/login.html';
 
     const alertModal = document.getElementById('alertModal');
     const alertText = document.getElementById('alertText');
@@ -142,7 +140,7 @@
         formData.append('securityQuestion', securityQuestion);
         formData.append('securityAnswer', securityAnswer);
 
-        fetch(basePath + '/register', {
+        fetch(CTX + '/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: formData
@@ -151,7 +149,7 @@
             .then(data => {
                 if (data.success) {
                     showAlert('注册成功', function() {
-                        window.location.href = basePath + '/login.html';
+                        window.location.href = CTX + '/login.jsp';
                     });
                 } else {
                     showAlert(data.message || '注册失败');

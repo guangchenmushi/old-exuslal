@@ -1,11 +1,18 @@
-<%@include file="WEB-INF/include/header.jsp"%>
-<%
-// 已登录用户直接跳转首页
-if (_role != null) {
-  response.sendRedirect(ctx + "/index.jsp");
-  return;
-}
-%>
+<%@page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"%><%
+HttpSession _sess = request.getSession(false);
+String _role = _sess != null ? (String) _sess.getAttribute("role") : null;
+String ctx = request.getContextPath();
+if (_role != null) { response.sendRedirect(ctx + "/index.jsp"); return; }
+%><!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录</title>
+  <link rel="stylesheet" href="<%=ctx%>/styles/ui.css">
+  <script src="<%=ctx%>/scripts/app.js"></script>
+</head>
+<body class="ui-page">
 <form id="loginForm" class="ui-card ui-fade-in" style="margin-top:40px;">
   <h2>用户登录</h2>
   <div class="form-group">
@@ -102,4 +109,6 @@ if (_role != null) {
   });
 })();
 </script>
-<%@include file="WEB-INF/include/footer.jsp"%>
+<script>setRandomBg();</script>
+</body>
+</html>

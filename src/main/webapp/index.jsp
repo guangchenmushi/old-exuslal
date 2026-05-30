@@ -422,7 +422,7 @@
       })
       .then(data => {
         if (!data.loggedIn) {
-          window.location.href = joinPath(basePath, '/login.html');
+          window.location.href = joinPath(basePath, '/login.jsp');
           return;
         }
         document.getElementById('welcomeUser').textContent = `欢迎，${data.user}`;
@@ -435,7 +435,7 @@
       })
       .catch(error => {
         console.error('登录状态检查失败', error);
-        window.location.href = joinPath(basePath, '/login.html');
+        window.location.href = joinPath(basePath, '/login.jsp');
       });
 
     // 头像加载兜底处理（使用 onerror 属性，并在每次设置 src 时重新绑定）
