@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AuditLogMapper">
+    <resultMap id="logMap" type="com.example.entity.AuditLog">
+        <id property="id" column="id"/>
+        <result property="operatorAccount" column="operator_account"/>
+        <result property="action" column="action"/>
+        <result property="target" column="target"/>
+        <result property="detail" column="detail"/>
+        <result property="ip" column="ip"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <insert id="insertLog">INSERT INTO audit_logs(operator_account, action, target, detail, ip) VALUES (#{operatorAccount}, #{action}, #{target}, #{detail}, #{ip})</insert>
+    <select id="selectAll" resultMap="logMap">SELECT * FROM audit_logs ORDER BY create_time DESC LIMIT 500</select>
+    <select id="selectByOperator" resultMap="logMap">SELECT * FROM audit_logs WHERE operator_account=#{operatorAccount} ORDER BY create_time DESC</select>
+</mapper>

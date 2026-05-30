@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CourseMapper">
+    <resultMap id="courseMap" type="com.example.entity.Course">
+        <id property="id" column="id"/>
+        <result property="courseName" column="course_name"/>
+        <result property="teacherAccount" column="teacher_account"/>
+        <result property="teacherName" column="teacher_name"/>
+        <result property="capacity" column="capacity"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="courseMap">SELECT c.*, u.name AS teacher_name FROM courses c LEFT JOIN users u ON c.teacher_account = u.account ORDER BY c.id</select>
+    <select id="selectByTeacher" resultMap="courseMap">SELECT c.*, u.name AS teacher_name FROM courses c LEFT JOIN users u ON c.teacher_account = u.account WHERE c.teacher_account=#{teacherAccount}</select>
+    <select id="selectById" resultMap="courseMap">SELECT c.*, u.name AS teacher_name FROM courses c LEFT JOIN users u ON c.teacher_account = u.account WHERE c.id=#{id}</select>
+    <select id="selectAllWithCount" resultMap="courseMap">
+        SELECT c.*, u.name AS teacher_name, COALESCE(s.cnt, 0) AS selectedCount
+        FROM courses c
+        LEFT JOIN users u ON c.teacher_account = u.account
+        LEFT JOIN (SELECT course_id, COUNT(*) AS cnt FROM course_selections GROUP BY course_id) s ON c.id = s.course_id
+        ORDER BY c.id
+    </select>
+    <insert id="insertCourse">INSERT INTO courses(course_name, teacher_account, capacity) VALUES (#{courseName}, #{teacherAccount}, COALESCE(#{capacity}, 50))</insert>
+    <delete id="deleteById">DELETE FROM courses WHERE id=#{id}</delete>
+    <select id="selectCount" resultType="int">SELECT COUNT(*) FROM courses</select>
+</mapper>

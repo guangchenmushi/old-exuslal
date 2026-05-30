@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.SemesterMapper">
+    <resultMap id="map" type="com.example.entity.Semester">
+        <id property="id" column="id"/>
+        <result property="startDate" column="start_date"/>
+        <result property="endDate" column="end_date"/>
+        <result property="isCurrent" column="is_current"/>
+    </resultMap>
+    <select id="selectAll" resultMap="map">SELECT * FROM semesters ORDER BY start_date DESC</select>
+    <select id="selectCurrent" resultMap="map">SELECT * FROM semesters WHERE is_current=1 LIMIT 1</select>
+    <insert id="insert">INSERT INTO semesters(name, start_date, end_date) VALUES(#{name}, #{startDate}, #{endDate})</insert>
+    <update id="setCurrent">UPDATE semesters SET is_current=1 WHERE id=#{id}</update>
+    <update id="clearCurrent">UPDATE semesters SET is_current=0</update>
+</mapper>

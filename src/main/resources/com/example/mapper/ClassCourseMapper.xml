@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ClassCourseMapper">
+    <resultMap id="map" type="com.example.entity.ClassCourse">
+        <id property="id" column="id"/>
+        <result property="classId" column="class_id"/>
+        <result property="courseId" column="course_id"/>
+        <result property="scheduleTime" column="schedule_time"/>
+        <result property="className" column="class_name"/>
+        <result property="courseName" column="course_name"/>
+        <result property="teacherAccount" column="teacher_account"/>
+        <result property="teacherName" column="teacher_name"/>
+    </resultMap>
+
+    <select id="selectByClassId" resultMap="map">
+        SELECT cc.*, cl.class_name, c.course_name, c.teacher_account, u.name AS teacher_name
+        FROM class_courses cc
+        JOIN classes cl ON cc.class_id = cl.id
+        JOIN courses c ON cc.course_id = c.id
+        LEFT JOIN users u ON c.teacher_account = u.account
+        WHERE cc.class_id = #{classId}
+    </select>
+
+    <select id="selectByTeacher" resultMap="map">
+        SELECT cc.*, cl.class_name, c.course_name, c.teacher_account, u.name AS teacher_name
+        FROM class_courses cc
+        JOIN classes cl ON cc.class_id = cl.id
+        JOIN courses c ON cc.course_id = c.id
+        LEFT JOIN users u ON c.teacher_account = u.account
+        WHERE c.teacher_account = #{teacherAccount}
+    </select>
+
+    <select id="selectAll" resultMap="map">
+        SELECT cc.*, cl.class_name, c.course_name, c.teacher_account, u.name AS teacher_name
+        FROM class_courses cc
+        JOIN classes cl ON cc.class_id = cl.id
+        JOIN courses c ON cc.course_id = c.id
+        LEFT JOIN users u ON c.teacher_account = u.account
+    </select>
+
+    <select id="selectByCourseId" resultMap="map">
+        SELECT cc.*, cl.class_name, c.course_name, c.teacher_account, u.name AS teacher_name
+        FROM class_courses cc
+        JOIN classes cl ON cc.class_id = cl.id
+        JOIN courses c ON cc.course_id = c.id
+        LEFT JOIN users u ON c.teacher_account = u.account
+        WHERE cc.course_id = #{courseId}
+    </select>
+
+    <insert id="insert">
+        INSERT INTO class_courses(class_id, course_id, schedule_time)
+        VALUES(#{classId}, #{courseId}, #{scheduleTime})
+    </insert>
+
+    <delete id="delete">
+        DELETE FROM class_courses WHERE id = #{id}
+    </delete>
+</mapper>

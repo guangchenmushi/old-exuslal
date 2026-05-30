@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录</title>
+  <link rel="stylesheet" href="styles/ui.css">
+</head>
+<body class="ui-page page-login no-float">
+<form id="loginForm" class="ui-card ui-fade-in">
+  <h2>用户登录</h2>
+  <div class="form-group">
+    <label>账号</label>
+    <input type="text" id="account" placeholder="请输入登录账号" required>
+  </div>
+  <div class="form-group">
+    <label>密码</label>
+    <input type="password" id="password" placeholder="请输入密码" required>
+  </div>
+  <button type="submit">登录</button>
+  <div class="ui-help">
+    还没有账号？ <a href="register.html">去注册</a>
+  </div>
+  <div class="ui-help">
+    忘记密码？<a href="forgot-password.html">重置密码</a>
+  </div>
+</form>
+
+<div class="ui-modal" id="alertModal" aria-hidden="true">
+  <div class="ui-modal-overlay" data-close="true"></div>
+  <div class="ui-modal-card" role="dialog" aria-modal="true" aria-labelledby="alertTitle">
+    <div class="ui-modal-title" id="alertTitle">系统提示</div>
+    <div class="ui-modal-text" id="alertText">...</div>
+    <button type="button" class="ui-modal-btn" id="alertBtn">知道了</button>
+  </div>
+</div>
+
+<div class="ui-modal" id="loginModal" aria-hidden="true">
+  <div class="ui-modal-overlay" data-close="true"></div>
+  <div class="ui-modal-card" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="ui-modal-title" id="loginModalTitle">真高兴能再次遇见你！</div>
+    <div class="ui-modal-text">欢迎回来！我们已经为你准备好了一切，愿你在这里拥有一段愉快的时光！</div>
+    <button type="button" class="ui-modal-btn" id="loginModalBtn">充满期待地出发</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    function getContextPath() {
+      const path = window.location.pathname;
+      const secondSlash = path.indexOf('/', 1);
+      return secondSlash === -1 ? '' : path.substring(0, secondSlash);
+    }
+    const basePath = getContextPath();
+
+    const body = document.body;
+    const bgImage = window.getComputedStyle(body).backgroundImage;
+    const match = bgImage.match(/url\(["']?([^"')]+)["']?\)/);
+    if (match && match[1]) {
+      let imgPath = match[1];
+      if (!imgPath.startsWith('http') && !imgPath.startsWith('//')) {
+        imgPath = imgPath.replace(/^\//, '');
+        body.style.backgroundImage = `url('${basePath}/${imgPath}')`;
+      }
+    }
+
+    const registerLink = document.querySelector('.ui-help a[href="register.html"]');
+    if (registerLink) {
+      registerLink.href = basePath + '/register.html';
+    }
+
+    const forgotLink = document.querySelector('.ui-help a[href="forgot-password.html"]');
+    if (forgotLink) {
+      forgotLink.href = basePath + '/forgot-password.html';
+    }
+
+    const loginModal = document.getElementById('loginModal');
+    const loginModalBtn = document.getElementById('loginModalBtn');
+    const alertModal = document.getElementById('alertModal');
+    const alertTitle = document.getElementById('alertTitle');
+    const alertText = document.getElementById('alertText');
+    const alertBtn = document.getElementById('alertBtn');
+    let alertAction = null;
+
+    function openLoginModal() {
+      loginModal.classList.add('show');
+      loginModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLoginModal() {
+      loginModal.classList.remove('show');
+      loginModal.setAttribute('aria-hidden', 'true');
+    }
+
+    function showAlert(title, msg, action) {
+      alertTitle.textContent = title || '系统提示';
+      alertText.textContent = msg || '';
+      alertAction = action || null;
+      alertModal.classList.add('show');
+      alertModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeAlert() {
+      alertModal.classList.remove('show');
+      alertModal.setAttribute('aria-hidden', 'true');
+      if (alertAction) alertAction();
+      alertAction = null;
+    }
+
+    alertBtn.addEventListener('click', closeAlert);
+    alertModal.addEventListener('click', function(e) {
+      if (e.target && e.target.getAttribute('data-close') === 'true') {
+        closeAlert();
+      }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const account = document.getElementById('account').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!account || !password) {
+        showAlert('提示', '请填写账号和密码');
+        return;
+      }
+
+      const formData = new URLSearchParams();
+      formData.append('account', account);
+      formData.append('password', password);
+
+      fetch(basePath + '/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData
+      })
+              .then(response => response.json())
+              .then(data => {
+                if (data.success) {
+                  showAlert('登录成功', data.message || '登录成功', () => {
+                    window.location.href = basePath + '/index.html';
+                  });
+                } else {
+                  showAlert('登录失败', (data.message || '账号或密码错误'));
+                }
+              })
+              .catch(error => {
+                console.error('Error:', error);
+                showAlert('错误', '网络请求失败，请重试');
+              });
+    });
+
+    // 登录成功后的欢迎提示
+    // loginModalBtn.addEventListener('click', function() {
+    //   closeLoginModal();
+    //   window.location.href = basePath + '/index.html';
+    // });
+
+    loginModal.addEventListener('click', function(e) {
+      if (e.target && e.target.getAttribute('data-close') === 'true') {
+        closeLoginModal();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeAlert();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

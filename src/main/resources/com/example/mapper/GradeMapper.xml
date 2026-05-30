@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.GradeMapper">
+    <resultMap id="gradeMap" type="com.example.entity.Grade">
+        <id property="id" column="id"/>
+        <result property="examId" column="exam_id"/>
+        <result property="studentAccount" column="student_account"/>
+        <result property="score" column="score"/>
+        <result property="createTime" column="create_time"/>
+        <result property="studentName" column="student_name"/>
+        <result property="stuId" column="stu_id"/>
+        <result property="examName" column="exam_name"/>
+        <result property="className" column="class_name"/>
+    </resultMap>
+
+    <insert id="insertGrade">INSERT INTO grades(exam_id, student_account, score) VALUES (#{examId}, #{studentAccount}, #{score})</insert>
+
+    <insert id="batchInsertGrades" parameterType="list">
+        INSERT INTO grades(exam_id, student_account, score) VALUES
+        <foreach collection="list" item="g" separator=",">
+            (#{g.examId}, #{g.studentAccount}, #{g.score})
+        </foreach>
+        ON DUPLICATE KEY UPDATE score=VALUES(score)
+    </insert>
+
+    <update id="updateGrade">UPDATE grades SET score=#{score} WHERE id=#{id}</update>
+
+    <select id="selectByExamAndStudent" resultMap="gradeMap">
+        SELECT * FROM grades WHERE exam_id=#{examId} AND student_account=#{studentAccount}
+    </select>
+
+    <select id="selectByExamId" resultMap="gradeMap">
+        SELECT g.*, u.name AS student_name, u.stu_id FROM grades g
+        LEFT JOIN users u ON g.student_account=u.account
+        WHERE g.exam_id=#{examId} ORDER BY g.score DESC
+    </select>
+
+    <select id="selectByExamIdFiltered" resultMap="gradeMap">
+        SELECT g.*, u.name AS student_name, u.stu_id FROM grades g
+        LEFT JOIN users u ON g.student_account=u.account
+        WHERE g.exam_id=#{examId}
+        <if test="stuId != null and stuId != ''">AND u.stu_id LIKE CONCAT('%',#{stuId},'%')</if>
+        <if test="gender != null and gender != ''">AND u.gender=#{gender}</if>
+        ORDER BY g.score DESC
+    </select>
+
+    <select id="selectByStudent" resultMap="gradeMap">
+        SELECT g.*, e.exam_name, cl.class_name FROM grades g
+        LEFT JOIN exams e ON g.exam_id=e.id
+        LEFT JOIN classes cl ON e.class_id=cl.id
+        WHERE g.student_account=#{studentAccount} ORDER BY g.create_time DESC
+    </select>
+
+    <select id="selectRankedByExamId" resultMap="gradeMap">
+        SELECT g.*, u.name AS student_name, u.stu_id,
+               e.exam_name, cl.class_name
+        FROM grades g
+        LEFT JOIN users u ON g.student_account=u.account
+        LEFT JOIN exams e ON g.exam_id=e.id
+        LEFT JOIN classes cl ON e.class_id=cl.id
+        WHERE g.exam_id=#{examId} ORDER BY g.score DESC
+    </select>
+
+    <select id="selectExamStats" resultType="com.example.entity.Grade">
+        SELECT
+            COUNT(*) AS total,
+            AVG(score) AS avgScore,
+            COALESCE(SUM(CASE WHEN score >= 60 THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 0) AS passRate
+        FROM grades g
+        LEFT JOIN users u ON g.student_account=u.account
+        <where>
+            <if test="examId != null">AND g.exam_id=#{examId}</if>
+            <if test="classId != null">AND u.class_id=#{classId}</if>
+        </where>
+    </select>
+</mapper>

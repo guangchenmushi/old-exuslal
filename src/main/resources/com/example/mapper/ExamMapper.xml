@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ExamMapper">
+    <resultMap id="examMap" type="com.example.entity.Exam">
+        <id property="id" column="id"/>
+        <result property="examName" column="exam_name"/>
+        <result property="courseId" column="course_id"/>
+        <result property="classId" column="class_id"/>
+        <result property="examDate" column="exam_date"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="examMap">
+        SELECT e.*, c.course_name, cl.class_name FROM exams e
+        LEFT JOIN courses c ON e.course_id=c.id
+        LEFT JOIN classes cl ON e.class_id=cl.id
+        ORDER BY e.create_time DESC
+    </select>
+
+    <select id="selectByClassId" resultMap="examMap">
+        SELECT e.*, c.course_name, cl.class_name FROM exams e
+        LEFT JOIN courses c ON e.course_id=c.id
+        LEFT JOIN classes cl ON e.class_id=cl.id
+        WHERE e.class_id=#{classId}
+        ORDER BY e.create_time DESC
+    </select>
+
+    <select id="selectById" resultMap="examMap">
+        SELECT e.*, c.course_name, cl.class_name FROM exams e
+        LEFT JOIN courses c ON e.course_id=c.id
+        LEFT JOIN classes cl ON e.class_id=cl.id
+        WHERE e.id=#{id}
+    </select>
+
+    <insert id="insertExam" parameterType="com.example.entity.Exam">
+        INSERT INTO exams(exam_name, course_id, class_id, exam_date) VALUES (#{examName}, #{courseId}, #{classId}, #{examDate})
+    </insert>
+
+    <delete id="deleteById">DELETE FROM exams WHERE id=#{id}</delete>
+</mapper>

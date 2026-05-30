@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AttendanceMapper">
+    <resultMap id="map" type="com.example.entity.Attendance">
+        <id property="id" column="id"/>
+        <result property="studentAccount" column="student_account"/>
+        <result property="courseId" column="course_id"/>
+        <result property="classId" column="class_id"/>
+        <result property="createTime" column="create_time"/>
+        <result property="studentName" column="student_name"/>
+        <result property="courseName" column="course_name"/>
+        <result property="stuId" column="stu_id"/>
+    </resultMap>
+    <select id="selectByClass" resultMap="map">
+        SELECT a.*, u.name AS student_name, u.stu_id, c.course_name
+        FROM attendance a
+        JOIN users u ON a.student_account=u.account
+        JOIN courses c ON a.course_id=c.id
+        WHERE a.course_id=#{courseId} AND a.class_id=#{classId}
+        <if test="date != null and date != ''">AND a.date=#{date}</if>
+        ORDER BY a.date DESC, u.stu_id ASC
+    </select>
+    <select id="selectByCourseAndDate" resultMap="map">
+        SELECT a.*, u.name AS student_name, u.stu_id, c.course_name
+        FROM attendance a
+        JOIN users u ON a.student_account=u.account
+        JOIN courses c ON a.course_id=c.id
+        WHERE a.course_id=#{courseId}
+        <if test="date != null and date != ''">AND a.date=#{date}</if>
+        ORDER BY a.date DESC, u.stu_id ASC
+    </select>
+    <select id="selectByStudent" resultMap="map">
+        SELECT a.*, c.course_name FROM attendance a
+        JOIN courses c ON a.course_id=c.id
+        WHERE a.student_account=#{studentAccount} ORDER BY a.date DESC
+    </select>
+    <insert id="upsert">INSERT INTO attendance(student_account, course_id, class_id, date, status) VALUES(#{studentAccount}, #{courseId}, #{classId}, #{date}, #{status}) ON DUPLICATE KEY UPDATE status=#{status}</insert>
+    <insert id="batchUpsert" parameterType="list">INSERT INTO attendance(student_account, course_id, class_id, date, status) VALUES <foreach collection="list" item="a" separator=",">(#{a.studentAccount}, #{a.courseId}, #{a.classId}, #{a.date}, #{a.status})</foreach> ON DUPLICATE KEY UPDATE status=VALUES(status)</insert>
+</mapper>

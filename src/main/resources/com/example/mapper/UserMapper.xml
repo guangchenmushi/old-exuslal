@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.UserMapper">
+
+    <resultMap id="userMap" type="com.example.entity.User">
+        <id property="id" column="id"/>
+        <result property="stuId" column="stu_id"/>
+        <result property="name" column="name"/>
+        <result property="account" column="account"/>
+        <result property="password" column="password"/>
+        <result property="gender" column="gender"/>
+        <result property="hobby" column="hobby"/>
+        <result property="phone" column="phone"/>
+        <result property="securityQuestion" column="security_question"/>
+        <result property="securityAnswer" column="security_answer"/>
+        <result property="avatar" column="avatar"/>
+        <result property="role" column="role"/>
+        <result property="classId" column="class_id"/>
+        <result property="className" column="class_name"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <select id="selectByAccount" resultMap="userMap">
+        SELECT * FROM users WHERE account = #{account}
+    </select>
+
+    <insert id="insertUser" parameterType="com.example.entity.User">
+        INSERT INTO users(stu_id, name, account, password, gender, hobby, phone, security_question, security_answer, avatar, role)
+        VALUES (#{stuId}, #{name}, #{account}, #{password}, #{gender}, #{hobby}, #{phone}, #{securityQuestion}, #{securityAnswer}, #{avatar}, #{role})
+    </insert>
+
+    <select id="selectByStuIdOrAccount" resultMap="userMap">
+        SELECT * FROM users WHERE stu_id = #{stuId} OR account = #{account}
+    </select>
+
+    <update id="updatePassword">
+        UPDATE users SET password = #{newPassword} WHERE account = #{account}
+    </update>
+
+    <update id="updateUser" parameterType="com.example.entity.User">
+        UPDATE users
+        <set>
+            <if test="password != null and password != ''">password = #{password},</if>
+            <if test="gender != null and gender != ''">gender = #{gender},</if>
+            <if test="hobby != null and hobby != ''">hobby = #{hobby},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="securityQuestion != null and securityQuestion != ''">security_question = #{securityQuestion},</if>
+            <if test="securityAnswer != null and securityAnswer != ''">security_answer = #{securityAnswer},</if>
+            <if test="avatar != null and avatar != ''">avatar = #{avatar},</if>
+            <if test="role != null and role != ''">role = #{role},</if>
+        </set>
+        WHERE account = #{account}
+    </update>
+
+    <delete id="deleteByAccount">
+        DELETE FROM users WHERE account = #{account}
+    </delete>
+
+    <select id="selectByKeyword" resultMap="userMap">
+        SELECT * FROM users
+        <where>
+            <if test="keyword != null and keyword != ''">
+                stu_id LIKE CONCAT('%', #{keyword}, '%')
+                OR name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="selectByStuId" resultMap="userMap">
+        SELECT * FROM users
+        <where>
+            <if test="stuId != null and stuId != ''">
+                stu_id = #{stuId}
+            </if>
+        </where>
+        ORDER BY stu_id ASC
+    </select>
+
+    <!-- 批量插入：大幅减少数据库往返 -->
+    <insert id="batchInsertUsers" parameterType="list">
+        INSERT INTO users(stu_id, name, account, password, gender, hobby, phone, role)
+        VALUES
+        <foreach collection="list" item="user" separator=",">
+            (#{user.stuId}, #{user.name}, #{user.account}, #{user.password},
+             #{user.gender}, #{user.hobby}, #{user.phone}, #{user.role})
+        </foreach>
+    </insert>
+
+    <!-- 模糊搜索：姓名/学号 + 性别 + 班级组合筛选 -->
+    <select id="fuzzySearch" resultMap="userMap">
+        SELECT u.*, c.class_name FROM users u
+        LEFT JOIN classes c ON u.class_id=c.id
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (u.name LIKE CONCAT('%',#{keyword},'%') OR u.stu_id LIKE CONCAT('%',#{keyword},'%') OR u.account LIKE CONCAT('%',#{keyword},'%'))
+            </if>
+            <if test="gender != null and gender != ''">
+                AND u.gender=#{gender}
+            </if>
+            <if test="classId != null">
+                AND u.class_id=#{classId}
+            </if>
+        </where>
+        ORDER BY u.stu_id ASC
+    </select>
+
+    <!-- 仅搜索学生（排除管理员和教师） -->
+    <select id="searchStudents" resultMap="userMap">
+        SELECT u.*, c.class_name FROM users u
+        LEFT JOIN classes c ON u.class_id=c.id
+        <where>
+            u.role='student'
+            <if test="keyword != null and keyword != ''">
+                AND (u.name LIKE CONCAT('%',#{keyword},'%') OR u.stu_id LIKE CONCAT('%',#{keyword},'%') OR u.account LIKE CONCAT('%',#{keyword},'%'))
+            </if>
+            <if test="gender != null and gender != ''">
+                AND u.gender=#{gender}
+            </if>
+            <if test="classId != null">
+                AND u.class_id=#{classId}
+            </if>
+        </where>
+        ORDER BY u.stu_id ASC
+    </select>
+
+    <select id="selectByClassId" resultMap="userMap">
+        SELECT u.*, c.class_name FROM users u
+        LEFT JOIN classes c ON u.class_id=c.id
+        WHERE u.class_id=#{classId}
+    </select>
+
+    <select id="selectNoClass" resultMap="userMap">
+        SELECT * FROM users WHERE class_id IS NULL AND role='student'
+    </select>
+
+    <update id="assignClass">
+        UPDATE users SET class_id=#{classId} WHERE account=#{account}
+    </update>
+
+    <update id="batchAssignClass">
+        UPDATE users SET class_id=#{classId} WHERE account IN
+        <foreach collection="accounts" item="acc" open="(" separator="," close=")">
+            #{acc}
+        </foreach>
+    </update>
+
+    <select id="selectCountByRole" resultType="int">SELECT COUNT(*) FROM users WHERE role=#{role}</select>
+
+    <select id="selectGenderCount" resultType="int">SELECT COUNT(*) FROM users WHERE gender=#{gender} AND role=#{role}</select>
+
+    <update id="updateProfile">
+        UPDATE users
+        <set>
+            <if test="gender != null and gender != ''">gender = #{gender},</if>
+            <if test="hobby != null and hobby != ''">hobby = #{hobby},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+        </set>
+        WHERE account = #{account}
+    </update>
+</mapper>

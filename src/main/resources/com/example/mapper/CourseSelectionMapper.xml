@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CourseSelectionMapper">
+    <resultMap id="selectionMap" type="com.example.entity.CourseSelection">
+        <id property="id" column="id"/>
+        <result property="studentAccount" column="student_account"/>
+        <result property="courseId" column="course_id"/>
+        <result property="courseName" column="course_name"/>
+        <result property="teacherAccount" column="teacher_account"/>
+        <result property="teacherName" column="teacher_name"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <select id="selectByStudent" resultMap="selectionMap">
+        SELECT cs.*, c.course_name, c.teacher_account, u.name AS teacher_name
+        FROM course_selections cs
+        LEFT JOIN courses c ON cs.course_id=c.id
+        LEFT JOIN users u ON c.teacher_account = u.account
+        WHERE cs.student_account=#{studentAccount}
+        ORDER BY cs.create_time DESC
+    </select>
+
+    <insert id="insertSelection">
+        INSERT INTO course_selections(student_account, course_id)
+        VALUES (#{studentAccount}, #{courseId})
+        ON DUPLICATE KEY UPDATE create_time=create_time
+    </insert>
+
+    <delete id="deleteSelection">
+        DELETE FROM course_selections
+        WHERE student_account=#{studentAccount} AND course_id=#{courseId}
+    </delete>
+
+    <select id="countByCourseId" resultType="int">
+        SELECT COUNT(*) FROM course_selections WHERE course_id=#{courseId}
+    </select>
+
+    <select id="checkExists" resultType="int">
+        SELECT COUNT(*) FROM course_selections WHERE student_account=#{studentAccount} AND course_id=#{courseId}
+    </select>
+</mapper>
+

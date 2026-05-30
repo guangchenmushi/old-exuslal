@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.HomeworkMapper">
+    <resultMap id="map" type="com.example.entity.Homework">
+        <id property="id" column="id"/>
+        <result property="courseId" column="course_id"/>
+        <result property="classId" column="class_id"/>
+        <result property="teacherAccount" column="teacher_account"/>
+        <result property="createTime" column="create_time"/>
+        <result property="courseName" column="course_name"/>
+        <result property="className" column="class_name"/>
+        <result property="teacherName" column="teacher_name"/>
+    </resultMap>
+    <select id="selectAll" resultMap="map">
+        SELECT h.*, c.course_name, cl.class_name, u.name AS teacher_name
+        FROM homework h LEFT JOIN courses c ON h.course_id=c.id LEFT JOIN classes cl ON h.class_id=cl.id LEFT JOIN users u ON h.teacher_account=u.account
+        ORDER BY h.deadline DESC
+    </select>
+    <select id="selectByClass" resultMap="map">
+        SELECT h.*, c.course_name, cl.class_name, u.name AS teacher_name
+        FROM homework h LEFT JOIN courses c ON h.course_id=c.id LEFT JOIN classes cl ON h.class_id=cl.id LEFT JOIN users u ON h.teacher_account=u.account
+        WHERE h.class_id=#{classId} ORDER BY h.deadline DESC
+    </select>
+    <select id="selectByTeacher" resultMap="map">
+        SELECT h.*, c.course_name, cl.class_name, u.name AS teacher_name
+        FROM homework h LEFT JOIN courses c ON h.course_id=c.id LEFT JOIN classes cl ON h.class_id=cl.id LEFT JOIN users u ON h.teacher_account=u.account
+        WHERE h.teacher_account=#{teacherAccount} ORDER BY h.deadline DESC
+    </select>
+    <select id="selectByStudent" resultMap="map">
+        SELECT h.*, c.course_name, cl.class_name, u.name AS teacher_name
+        FROM homework h LEFT JOIN courses c ON h.course_id=c.id LEFT JOIN classes cl ON h.class_id=cl.id LEFT JOIN users u ON h.teacher_account=u.account
+        WHERE h.class_id=#{classId} ORDER BY h.deadline DESC
+    </select>
+    <select id="selectById" resultMap="map">SELECT h.*, c.course_name, cl.class_name FROM homework h LEFT JOIN courses c ON h.course_id=c.id LEFT JOIN classes cl ON h.class_id=cl.id WHERE h.id=#{id}</select>
+    <insert id="insert">INSERT INTO homework(title, content, course_id, class_id, teacher_account, deadline) VALUES(#{title}, #{content}, #{courseId}, #{classId}, #{teacherAccount}, #{deadline})</insert>
+    <delete id="deleteById">DELETE FROM homework WHERE id=#{id}</delete>
+</mapper>
