@@ -7,7 +7,10 @@ import org.apache.ibatis.annotations.Param;
 import com.example.entity.CourseSelection;
 
 public interface CourseSelectionMapper {
+
     List<CourseSelection> selectByStudent(@Param("studentAccount") String studentAccount);
+
+    List<CourseSelection> selectByStudentAndClass(@Param("studentAccount") String studentAccount, @Param("classId") Integer classId);
 
     int insertSelection(@Param("studentAccount") String studentAccount, @Param("courseId") Integer courseId);
 
@@ -17,4 +20,3 @@ public interface CourseSelectionMapper {
 
     int checkExists(@Param("studentAccount") String studentAccount, @Param("courseId") Integer courseId);
 }
-

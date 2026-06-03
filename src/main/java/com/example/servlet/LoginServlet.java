@@ -3,7 +3,6 @@ package com.example.servlet;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import org.apache.ibatis.session.SqlSession;
 
@@ -11,26 +10,21 @@ import com.example.entity.LoginLog;
 import com.example.entity.User;
 import com.example.mapper.LoginLogMapper;
 import com.example.mapper.UserMapper;
-import com.example.util.MyBatisUtil;
 import com.example.util.PasswordUtil;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/login")
-public class LoginServlet extends HttpServlet {
-    private static final Logger LOGGER = Logger.getLogger(LoginServlet.class.getName());
+public class LoginServlet extends BaseServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        req.setCharacterEncoding("UTF-8");
-        resp.setContentType("application/json;charset=UTF-8");
-        PrintWriter out = resp.getWriter();
+        PrintWriter out = getJsonWriter(req, resp);
 
         try {
             String account = req.getParameter("account");
@@ -41,7 +35,7 @@ public class LoginServlet extends HttpServlet {
                 return;
             }
 
-            try (SqlSession sqlSession = MyBatisUtil.getSqlSessionFactory().openSession(true)) {
+            try (SqlSession sqlSession = openAutoCommitSession()) {
                 UserMapper mapper = sqlSession.getMapper(UserMapper.class);
                 User user = mapper.selectByAccount(account);
                 if (user != null) {
@@ -52,15 +46,12 @@ public class LoginServlet extends HttpServlet {
                     } else if (PasswordUtil.isHashed(storedPwd)) {
                         match = PasswordUtil.verify(password, storedPwd);
                     } else {
-                        // 兼容旧版明文密码：直接对比
                         match = password.equals(storedPwd);
                         if (match) {
-                            // 自动升级为哈希密码
                             mapper.updatePassword(account, PasswordUtil.hash(password));
                             sqlSession.commit();
                         }
                     }
-                    // 记录登录日志
                     String ip = getClientIp(req);
                     if (match) {
                         logLogin(sqlSession, account, ip, true, null);
@@ -83,10 +74,8 @@ public class LoginServlet extends HttpServlet {
                 }
             }
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "登录失败", e);
-            try {
-                out.print("{\"success\": false, \"message\": \"服务器错误，请稍后重试\"}");
-            } catch (Exception ignored) {}
+            getLogger().log(Level.SEVERE, "登录失败", e);
+            writeFail(resp, "服务器错误，请稍后重试");
         }
     }
 
@@ -99,23 +88,18 @@ public class LoginServlet extends HttpServlet {
         boolean shouldClose = (existingSession == null);
         SqlSession session = existingSession;
         if (shouldClose) {
-            session = MyBatisUtil.getSqlSessionFactory().openSession(true);
+            session = openAutoCommitSession();
         }
         try {
             if (session != null) {
                 session.getMapper(LoginLogMapper.class).insert(log);
             }
         } catch (Exception e) {
-            LOGGER.log(Level.WARNING, "记录登录日志失败", e);
+            getLogger().log(Level.WARNING, "记录登录日志失败", e);
         } finally {
             if (shouldClose && session != null) {
                 session.close();
             }
         }
-    }
-
-    private String getClientIp(HttpServletRequest req) {
-        String ip = req.getHeader("X-Forwarded-For");
-        return (ip != null && !ip.isEmpty()) ? ip : req.getRemoteAddr();
     }
 }

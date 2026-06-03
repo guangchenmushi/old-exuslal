@@ -8,14 +8,28 @@
         <result property="courseName" column="course_name"/>
         <result property="teacherAccount" column="teacher_account"/>
         <result property="teacherName" column="teacher_name"/>
+        <result property="scheduleTime" column="schedule_time"/>
         <result property="createTime" column="create_time"/>
     </resultMap>
 
     <select id="selectByStudent" resultMap="selectionMap">
-        SELECT cs.*, c.course_name, c.teacher_account, u.name AS teacher_name
+        SELECT cs.*, c.course_name, c.teacher_account, u.name AS teacher_name,
+               cc.schedule_time
         FROM course_selections cs
         LEFT JOIN courses c ON cs.course_id=c.id
         LEFT JOIN users u ON c.teacher_account = u.account
+        LEFT JOIN class_courses cc ON cs.course_id=cc.course_id
+        WHERE cs.student_account=#{studentAccount}
+        ORDER BY cs.create_time DESC
+    </select>
+
+    <select id="selectByStudentAndClass" resultMap="selectionMap">
+        SELECT DISTINCT cs.*, c.course_name, c.teacher_account, u.name AS teacher_name,
+               cc.schedule_time
+        FROM course_selections cs
+        LEFT JOIN courses c ON cs.course_id=c.id
+        LEFT JOIN users u ON c.teacher_account = u.account
+        LEFT JOIN class_courses cc ON cs.course_id=cc.course_id AND cc.class_id=#{classId}
         WHERE cs.student_account=#{studentAccount}
         ORDER BY cs.create_time DESC
     </select>

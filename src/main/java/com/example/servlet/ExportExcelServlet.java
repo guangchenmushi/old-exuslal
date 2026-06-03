@@ -2,8 +2,7 @@ package com.example.servlet;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.logging.Level; // 修正：对应你实际的包名 util 和类名 MyBatisUtil
-import java.util.logging.Logger;
+import java.util.logging.Level;
 
 import org.apache.ibatis.session.SqlSession;
 import org.apache.poi.ss.usermodel.Row;
@@ -13,33 +12,23 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import com.example.entity.User;
 import com.example.mapper.UserMapper;
-import com.example.util.MyBatisUtil;
 
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/exportExcel")
-public class ExportExcelServlet extends HttpServlet {
-    private static final Logger LOGGER = Logger.getLogger(ExportExcelServlet.class.getName());
+public class ExportExcelServlet extends BaseServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         try {
-            HttpSession httpSession = req.getSession(false);
-            if (httpSession == null || httpSession.getAttribute("account") == null) {
-                resp.sendError(403, "请先登录");
-                return;
-            }
-            String role = (String) httpSession.getAttribute("role");
-            if (!"admin".equalsIgnoreCase(role)) {
-                resp.sendError(403, "权限不足");
-                return;
-            }
+            HttpSession httpSession = requireLogin(req, resp);
+            if (httpSession == null) return;
+            if (!requireAdmin(httpSession, resp)) return;
 
-            try (SqlSession session = MyBatisUtil.openSession();
+            try (SqlSession session = openSession();
                  Workbook workbook = new XSSFWorkbook()) {
 
                 UserMapper mapper = session.getMapper(UserMapper.class);
@@ -67,8 +56,8 @@ public class ExportExcelServlet extends HttpServlet {
                 resp.setHeader("Content-Disposition", "attachment;filename=students_export.xlsx");
                 workbook.write(resp.getOutputStream());
             }
-        } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "导出失败", e);
+        } catch (RuntimeException e) {
+            getLogger().log(Level.SEVERE, "导出失败", e);
             try { resp.sendError(500, "导出失败"); } catch (IOException ignored) {}
         }
     }

@@ -58,7 +58,7 @@ public class ExportGradesServlet extends HttpServlet {
             resp.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
             resp.setHeader("Content-Disposition", "attachment;filename=grades.xlsx");
             wb.write(resp.getOutputStream());
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             resp.sendError(500, "导出失败");
         }
     }

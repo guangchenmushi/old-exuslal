@@ -33,7 +33,7 @@ public class TomcatLauncher {
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             System.out.println("\n正在关闭服务...");
             MyBatisUtil.shutdown();
-            try { tomcat.stop(); } catch (Exception e) {
+            try { tomcat.stop(); } catch (org.apache.catalina.LifecycleException e) {
                 System.err.println("关闭 Tomcat 时出现异常: " + e.getMessage());
             }
             System.out.println("服务已安全关闭");

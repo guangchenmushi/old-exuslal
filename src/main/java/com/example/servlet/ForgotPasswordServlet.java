@@ -3,31 +3,25 @@ package com.example.servlet;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import org.apache.ibatis.session.SqlSession;
 
 import com.example.entity.User;
 import com.example.mapper.UserMapper;
-import com.example.util.MyBatisUtil;
 import com.example.util.PasswordUtil;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/forgotPassword")
-public class ForgotPasswordServlet extends HttpServlet {
-    private static final Logger LOGGER = Logger.getLogger(ForgotPasswordServlet.class.getName());
+public class ForgotPasswordServlet extends BaseServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        req.setCharacterEncoding("UTF-8");
-        resp.setContentType("application/json;charset=UTF-8");
-        PrintWriter out = resp.getWriter();
+        PrintWriter out = getJsonWriter(req, resp);
 
         try {
             String account = req.getParameter("account");
@@ -42,7 +36,7 @@ public class ForgotPasswordServlet extends HttpServlet {
                 return;
             }
 
-            try (SqlSession sqlSession = MyBatisUtil.getSqlSessionFactory().openSession(true)) {
+            try (SqlSession sqlSession = openAutoCommitSession()) {
                 UserMapper mapper = sqlSession.getMapper(UserMapper.class);
                 User user = mapper.selectByAccount(account);
                 if (user == null) {
@@ -61,9 +55,9 @@ public class ForgotPasswordServlet extends HttpServlet {
                     out.print("{\"success\": false, \"message\": \"更新失败\"}");
                 }
             }
-        } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "密码重置失败", e);
-            try { out.print("{\"success\": false, \"message\": \"服务器错误，请稍后重试\"}"); } catch (Exception ignored) {}
+        } catch (RuntimeException e) {
+            getLogger().log(Level.SEVERE, "密码重置失败", e);
+            writeFail(resp, "服务器错误，请稍后重试");
         }
     }
 }

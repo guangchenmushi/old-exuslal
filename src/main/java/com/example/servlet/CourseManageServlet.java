@@ -7,26 +7,21 @@ import org.apache.ibatis.session.SqlSession;
 
 import com.example.entity.Course;
 import com.example.mapper.CourseMapper;
-import com.example.util.MyBatisUtil;
 
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/courseManage")
-public class CourseManageServlet extends HttpServlet {
+public class CourseManageServlet extends BaseServlet {
     @Override protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        resp.setContentType("application/json;charset=UTF-8");
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("account") == null) {
-            resp.getWriter().print("{\"success\":false,\"message\":\"请先登录\"}");
-            return;
-        }
-        try (SqlSession s = MyBatisUtil.openSession()) {
+        setupJson(req, resp);
+        HttpSession session = requireLogin(req, resp);
+        if (session == null) return;
+        try (SqlSession s = openSession()) {
             List<Course> list = s.getMapper(CourseMapper.class).selectAllWithCount();
-            StringBuilder sb = new StringBuilder("{\"success\":true,\"data\":[");
+            StringBuilder sb = new StringBuilder(beginJsonArray());
             for (int i = 0; i < list.size(); i++) {
                 if (i > 0) sb.append(',');
                 Course c = list.get(i);
@@ -42,37 +37,27 @@ public class CourseManageServlet extends HttpServlet {
                   .append(",\"selectedCount\":").append(sel)
                   .append("}");
             }
-            sb.append("]}");
+            sb.append(endJsonArray());
             resp.getWriter().print(sb.toString());
         } catch (Exception e) {
-            resp.getWriter().print("{\"success\":false,\"message\":\"操作失败\"}");
+            writeFail(resp, "操作失败");
         }
     }
 
     @Override protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        req.setCharacterEncoding("UTF-8");
-        resp.setContentType("application/json;charset=UTF-8");
-        HttpSession session = req.getSession(false);
-        if (session == null || session.getAttribute("account") == null) {
-            resp.getWriter().print("{\"success\":false,\"message\":\"请先登录\"}");
-            return;
-        }
-        String role = (String) session.getAttribute("role");
-        if (!"admin".equalsIgnoreCase(role) && !"teacher".equalsIgnoreCase(role)) {
-            resp.getWriter().print("{\"success\":false,\"message\":\"权限不足\"}");
-            return;
-        }
-        try (SqlSession s = MyBatisUtil.openSession()) {
+        setupJson(req, resp);
+        HttpSession session = requireLogin(req, resp);
+        if (session == null) return;
+        if (!requireAdminOrTeacher(session, resp)) return;
+        try (SqlSession s = openSession()) {
             Course c = new Course();
             c.setCourseName(req.getParameter("courseName"));
             c.setTeacherAccount(req.getParameter("teacherAccount"));
             s.getMapper(CourseMapper.class).insertCourse(c);
             s.commit();
-            resp.getWriter().print("{\"success\":true,\"message\":\"课程创建成功\"}");
+            writeSuccess(resp, "课程创建成功");
         } catch (Exception e) {
-            resp.getWriter().print("{\"success\":false,\"message\":\"操作失败\"}");
+            writeFail(resp, "操作失败");
         }
     }
-
-    private String esc(String s) { return s == null ? "" : s.replace("\\","\\\\").replace("\"","\\\""); }
 }

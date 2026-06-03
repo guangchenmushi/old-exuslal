@@ -32,7 +32,7 @@
       </select>
     </div>
     <table class="ui-table" id="examTable">
-      <thead><tr><th>课程ID</th><th>课程名称</th><th>授课教师</th><th>班级</th><th>时间</th></tr></thead>
+      <thead><tr><th>考试ID</th><th>考试名称</th><th>课程名称</th><th>班级</th><th>考试日期</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -41,7 +41,7 @@
 <div class="ui-card ui-wide ui-fade-in" id="denyCard" style="max-width:520px;display:none;text-align:center;">
   <h3 style="margin-bottom:8px;">权限不足</h3>
   <p style="color:#6b7280;line-height:1.6;">你没有访问此页面的权限，请联系管理员。</p>
-  <div class="ui-back" style="margin-top:12px;"><a href="index.jsp">系统提示</a></div>
+  <div class="ui-back" style="margin-top:12px;"><a href="index.jsp">返回主页</a></div>
 </div>
 
 <script>
@@ -89,7 +89,7 @@ function loadClassOptions(){
   fetch(base+'/classManage').then(r=>r.json()).then(d=>{
     if(!d.success)return;
     const select=document.getElementById('classFilter');
-    select.innerHTML='<span>加载中</span>';
+    select.innerHTML='<option value="">课表</option>';
     d.data.forEach(c=>{select.innerHTML+=`<option value="${c.id}">${c.className||''}</option>`;});
   });
 }

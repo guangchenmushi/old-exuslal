@@ -3,31 +3,25 @@ package com.example.servlet;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import org.apache.ibatis.session.SqlSession;
 
 import com.example.entity.User;
 import com.example.mapper.UserMapper;
-import com.example.util.MyBatisUtil;
 import com.example.util.PasswordUtil;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/register")
-public class RegisterServlet extends HttpServlet {
-    private static final Logger LOGGER = Logger.getLogger(RegisterServlet.class.getName());
+public class RegisterServlet extends BaseServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        req.setCharacterEncoding("UTF-8");
-        resp.setContentType("application/json;charset=UTF-8");
-        PrintWriter out = resp.getWriter();
+        PrintWriter out = getJsonWriter(req, resp);
 
         try {
             String stuId = req.getParameter("stuId");
@@ -39,7 +33,6 @@ public class RegisterServlet extends HttpServlet {
             String phone = req.getParameter("phone");
             String securityQuestion = req.getParameter("securityQuestion");
             String securityAnswer = req.getParameter("securityAnswer");
-            String role = "student";
 
             if (stuId == null || name == null || account == null || password == null ||
                     hobby == null || phone == null || securityQuestion == null || securityAnswer == null ||
@@ -51,7 +44,7 @@ public class RegisterServlet extends HttpServlet {
                 return;
             }
 
-            try (SqlSession sqlSession = MyBatisUtil.getSqlSessionFactory().openSession(true)) {
+            try (SqlSession sqlSession = openAutoCommitSession()) {
                 UserMapper mapper = sqlSession.getMapper(UserMapper.class);
                 User exist = mapper.selectByStuIdOrAccount(stuId, account);
                 if (exist != null) {
@@ -72,7 +65,7 @@ public class RegisterServlet extends HttpServlet {
                 user.setPhone(phone);
                 user.setSecurityQuestion(securityQuestion);
                 user.setSecurityAnswer(securityAnswer);
-                user.setRole(role);
+                user.setRole("student");
                 int rows = mapper.insertUser(user);
                 if (rows > 0) {
                     out.print("{\"success\": true, \"message\": \"注册成功\"}");
@@ -80,9 +73,9 @@ public class RegisterServlet extends HttpServlet {
                     out.print("{\"success\": false, \"message\": \"注册失败\"}");
                 }
             }
-        } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "注册失败", e);
-            try { out.print("{\"success\": false, \"message\": \"服务器错误，请稍后重试\"}"); } catch (Exception ignored) {}
+        } catch (RuntimeException e) {
+            getLogger().log(Level.SEVERE, "注册失败", e);
+            writeFail(resp, "服务器错误，请稍后重试");
         }
     }
 }

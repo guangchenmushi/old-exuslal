@@ -25,19 +25,19 @@
 
   <h3 class="section-title">班级课表</h3>
   <table class="ui-table" id="classCourseTable">
-    <thead><tr><th>班级</th><th>课程列表</th><th>操作</th><th>退课</th></tr></thead>
+    <thead><tr><th>班级</th><th>课程</th><th>教师</th><th>课程时间</th></tr></thead>
     <tbody><tr><td colspan="4">暂无数据</td></tr></tbody>
   </table>
 
-  <h3 class="section-title">教师课表</h3>
-  <table class="ui-table" id="scheduleTable">
-    <thead><tr><th>时间</th><th>课程名称</th><th>班级</th><th>教师</th></tr></thead>
+  <h3 class="section-title" id="scheduleTitle">考试安排</h3>
+  <table class="ui-table" id="scheduleTable" style="display:none;">
+    <thead><tr><th>考试名称</th><th>课程名称</th><th>班级</th><th>考试日期</th></tr></thead>
     <tbody><tr><td colspan="4">暂无数据</td></tr></tbody>
   </table>
 
   <h3 class="section-title">我的课程</h3>
   <table class="ui-table" id="courseTable">
-    <thead><tr><th>课程ID</th><th>课程名称</th><th>操作</th></tr></thead>
+    <thead><tr><th>课程名称</th><th>任课教师</th><th>上课时间</th></tr></thead>
     <tbody><tr><td colspan="3">暂无数据</td></tr></tbody>
   </table>
 </div>
@@ -67,12 +67,21 @@ function checkLogin(){
       const permitted=guardPage({allowedRoles:['admin','student','teacher'],role:d.role});
       if(permitted){
         currentClassId=d.classId!=null?String(d.classId):'';
+        const role=(d.role||'').toLowerCase();
+        // 学生看不到考试安排
+        if(role==='student'){
+          document.getElementById('scheduleTitle').style.display='none';
+          document.getElementById('scheduleTable').style.display='none';
+        } else {
+          document.getElementById('scheduleTitle').style.display='';
+          document.getElementById('scheduleTable').style.display='';
+        }
         // 先加载班级下拉框，再加载课程数据
         loadClassOptions().then(() => {
           loadClassCourses();
           loadSchedule();
         });
-        if((d.role||'').toLowerCase()==='student' || (d.role||'').toLowerCase()==='admin'){
+        if(role==='student' || role==='admin'){
           loadSelectedCourses();
         } else {
           document.querySelector('#courseTable tbody').innerHTML='<tr><td colspan="3">暂无数据</td></tr>';
@@ -98,7 +107,7 @@ function loadSelectedCourses(){
     if(!d.success)return;
     let h='';
     d.data.forEach(c=>{
-      h+=`<tr><td>${c.courseId}</td><td>${c.courseName||''}</td><td>${c.teacherName||c.teacherAccount||''}</td></tr>`;
+      h+=`<tr><td>${c.courseName||''}</td><td>${c.teacherName||c.teacherAccount||''}</td><td>${c.scheduleTime||''}</td></tr>`;
     });
     document.querySelector('#courseTable tbody').innerHTML=h||'<tr><td colspan="3">暂无数据</td></tr>';
   });
@@ -107,7 +116,7 @@ function loadClassOptions(){
   return fetch(base+'/classManage').then(r=>r.json()).then(d=>{
     if(!d.success)return;
     const select=document.getElementById('classFilter');
-    select.innerHTML='<span>加载中</span>';
+    select.innerHTML='<option value="">课表</option>';
     d.data.forEach(c=>{select.innerHTML+=`<option value="${c.id}">${c.className||''}</option>`;});
     if(currentClassId){select.value=currentClassId;}
   });

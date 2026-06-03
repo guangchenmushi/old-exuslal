@@ -107,7 +107,7 @@ function addClass(){
   p.append('grade',document.getElementById('grade').value);
   p.append('major',document.getElementById('major').value);
   fetch(base+'/classManage',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p})
-    .then(r=>r.json()).then(d=>{toast(d.success?'?1?7?0?6?1?7':'系统提示',d.message||'');if(d.success)loadClasses();});
+    .then(r=>r.json()).then(d=>{toast(d.success?'成功':'失败',d.message||'');if(d.success)loadClasses();});
 }
 function openClass(id,name){
   currentClassId=id;
@@ -126,7 +126,7 @@ function transferStudent(){
   const stuId=document.getElementById('transferStuId').value.trim();
   if(!stuId){toast('提示','操作失败');return;}
   fetch(base+'/assignClass',{method:'PUT',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'account='+stuId+'&classId='+currentClassId})
-    .then(r=>r.json()).then(d=>{toast(d.success?'班级?1?7?0?6?1?7':'班级?0?2·',d.message);if(d.success)openClass(currentClassId,document.getElementById('modalTitle').textContent);});
+    .then(r=>r.json()).then(d=>{toast(d.success?'班级调整成功':'班级调整失败',d.message);if(d.success)openClass(currentClassId,document.getElementById('modalTitle').textContent);});
 }
 function closeModal(){document.getElementById('studentModal').classList.remove('show');}
 document.getElementById('studentModal').addEventListener('click',function(e){if(e.target===this)closeModal();});

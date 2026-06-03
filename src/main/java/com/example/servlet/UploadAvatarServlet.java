@@ -6,26 +6,22 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import org.apache.ibatis.session.SqlSession;
 
 import com.example.entity.User;
 import com.example.mapper.UserMapper;
-import com.example.util.MyBatisUtil;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 
 @WebServlet("/uploadAvatar")
-@MultipartConfig(maxFileSize = 5 * 1024 * 1024) // 限制5MB
-public class UploadAvatarServlet extends HttpServlet {
-    private static final Logger LOGGER = Logger.getLogger(UploadAvatarServlet.class.getName());
+@MultipartConfig(maxFileSize = 5 * 1024 * 1024)
+public class UploadAvatarServlet extends BaseServlet {
     private static final Set<String> ALLOWED_EXTENSIONS = new HashSet<>(Set.of("jpg", "jpeg", "png", "gif", "webp"));
 
     @Override
@@ -49,7 +45,6 @@ public class UploadAvatarServlet extends HttpServlet {
                 resp.getWriter().print("{\"success\":false,\"message\":\"文件名无效\"}");
                 return;
             }
-            // 防止路径遍历
             String cleanFileName = new File(submittedFileName).getName();
             String ext = "";
             int dotIndex = cleanFileName.lastIndexOf('.');
@@ -67,7 +62,7 @@ public class UploadAvatarServlet extends HttpServlet {
             part.write(savePath + File.separator + fileName);
             String avatarUrl = "uploads/" + fileName;
 
-            try (SqlSession session = MyBatisUtil.openSession()) {
+            try (SqlSession session = openSession()) {
                 UserMapper mapper = session.getMapper(UserMapper.class);
                 User updateInfo = new User();
                 updateInfo.setAccount(user.getAccount());
@@ -78,8 +73,8 @@ public class UploadAvatarServlet extends HttpServlet {
             }
 
             resp.getWriter().print("{\"success\":true,\"avatarUrl\":\"" + avatarUrl + "\"}");
-        } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "头像上传失败", e);
+        } catch (RuntimeException e) {
+            getLogger().log(Level.SEVERE, "头像上传失败", e);
             try { resp.getWriter().print("{\"success\":false,\"message\":\"上传失败，请检查文件格式和大小\"}"); } catch (IOException ignored) {}
         }
     }
