@@ -139,12 +139,6 @@ mvnw.cmd clean compile exec:java
 ---
 
 
-## 📜 许可证
-
-本项目仅供学习参考使用。
-
----
-
 ---
 
 ## <span id="english-document">📖 English Document</span>
@@ -268,6 +262,6 @@ Open **http://localhost:8080/** in your browser.
 
 ---
 
-## 📜 License
+## 📄 License
 
-This project is for educational reference only.
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
