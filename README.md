@@ -101,6 +101,12 @@ mvnw.cmd clean compile exec:java
 
 ---
 
+## 📄 许可证
+
+本项目采用 **MIT License**，详情请参见 [LICENSE](LICENSE) 文件。
+
+---
+
 ## 📁 项目结构
 
 ```
