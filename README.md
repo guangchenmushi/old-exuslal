@@ -1,90 +1,163 @@
-﻿[EN](#unihub) · [中文](#unihub-1)
+﻿[中文](#中文) · [EN](#english)
 
 ---
 
-# UniHub
+# 中文
 
-Campus Management Platform
+## 简介
 
-全栈教务管理平台，基于 Java 17 · Jakarta Servlet · MyBatis · 嵌入式 Tomcat 构建，支持管理员、教师、学生三种角色权限分离。
+基于 Java 17 + Jakarta Servlet 6.0 + MyBatis 3.5 + 嵌入式 Tomcat 的全栈教务管理平台，支持管理员、教师、学生三种角色权限分离，覆盖学生信息、选课、考试/成绩、考勤、作业、公告、审计日志等完整教务流程。
 
----
+## 技术栈
 
-## Overview / 简介
-
-**EN** | A full-stack education administration system with role-based access control for administrators, teachers, and students. Covers student records, course selection, exam/grading, attendance, homework, announcements, and audit logging.
-
-**中文** | 覆盖学生信息、选课、考试/成绩、考勤、作业、公告、审计日志等完整教务流程的三端权限管理系统。
-
-## Tech Stack / 技术栈
-
-| Layer | Stack |
-|-------|-------|
-| Backend / 后端 | Java 17, Jakarta Servlet 6.0 |
+| 层级 | 技术 |
+|------|------|
+| 后端 | Java 17, Jakarta Servlet 6.0 |
 | ORM | MyBatis 3.5.15 |
-| Frontend / 前端 | JSP + CSS3 + Vanilla JS |
-| Database / 数据库 | MySQL 8 |
-| Server / 服务器 | Apache Tomcat 10.1.34 (embedded) |
-| Build / 构建 | Maven 3.x |
+| 前端 | JSP + CSS3 |
+| 数据库 | MySQL 8 |
+| 服务器 | Apache Tomcat 10.1.34 (嵌入式) |
+| 构建 | Maven 3.x |
 
-## Roles / 角色
+## 角色权限
 
-- **Admin / 管理员** — full system management, logs, statistics / 系统管理、日志审计、数据统计
-- **Teacher / 教师** — grade entry, attendance, homework, schedule / 成绩录入、考勤、作业、课表
-- **Student / 学生** — profile, enrollment, grades, homework / 资料、选课、成绩、作业
+- **管理员** — 系统管理、日志审计、数据统计
+- **教师** — 成绩录入、考勤、作业、课表
+- **学生** — 资料修改、选课退课、成绩查看、作业提交
 
-## Quick Start / 快速开始
+## 快速开始
 
 ```bash
-# Requirements: JDK 17+, MySQL 8+, Maven 3+
+# 依赖：JDK 17+, MySQL 8+, Maven 3+
 
-# 1. Create database / 创建数据库
+# 1. 创建数据库
 mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS test DEFAULT CHARACTER SET utf8mb4;"
 
-# 2. Initialize schema & seed data / 初始化表结构与示例数据
+# 2. 初始化数据
 mysql -u root -p test < src/main/resources/db/schema-new.sql
 mysql -u root -p test < src/main/resources/db/seed-data.sql
 
-# 3. Configure connection / 配置数据库连接 (default: root/123456)
-# Edit / 编辑 src/main/resources/mybatis-config.xml
+# 3. 配置连接（默认 root/123456）
+# 编辑 src/main/resources/mybatis-config.xml
 
-# 4. Build & run / 启动
+# 4. 编译启动
 mvnw clean compile exec:java
 
-# 5. Open in browser / 访问
+# 5. 访问
 open http://localhost:8080/
 ```
 
-## Test Accounts / 测试账号
+## 测试账号
 
-| Role / 角色 | Username / 账号 | Password / 密码 |
-|------|----------|----------|
-| Admin / 管理员 | admin | 123456 |
-| Teacher / 教师 | teacher00 | 123456 |
-| Student / 学生 | 2501330000 | 123456 |
+| 角色 | 账号 | 密码 |
+|------|------|------|
+| 管理员 | admin | 123456 |
+| 教师 | teacher00 | 123456 |
+| 学生 | 2501330000 | 123456 |
 
-## Project Structure / 项目结构
+## 项目结构
 
 ```
 src/
 ├── main/java/com/example/
-│   ├── TomcatLauncher.java     # Entry / 启动入口
-│   ├── entity/                 # Domain models / 实体类
-│   ├── mapper/                 # MyBatis interfaces / 数据访问接口
-│   ├── servlet/                # Controllers / 控制器 (31)
-│   └── util/                   # Utilities / 工具类
+│   ├── TomcatLauncher.java     # 启动入口
+│   ├── entity/                 # 实体类
+│   ├── mapper/                 # 数据访问接口
+│   ├── servlet/                # 控制器 (31)
+│   └── util/                   # 工具类
 ├── main/resources/
 │   ├── mybatis-config.xml
-│   ├── com/example/mapper/     # XML mappings / 映射文件
-│   └── db/                     # SQL scripts / 数据库脚本
+│   ├── com/example/mapper/     # XML 映射
+│   └── db/                     # SQL 脚本
 ├── main/webapp/
-│   ├── *.jsp                   # Views / 视图
-│   ├── scripts/app.js          # JS utilities / JS 工具库
-│   ├── styles/ui.css           # Design system / 样式系统
-│   └── WEB-INF/                # Web config / Web 配置
+│   ├── *.jsp                   # 视图
+│   ├── scripts/app.js          # JS 工具库
+│   ├── styles/ui.css           # 样式系统
+│   └── WEB-INF/                # Web 配置
 └── test/java/
 ```
 
-## License / 许可
+## 许可
+
+MIT License — 详见 [LICENSE](LICENSE)。
+
+---
+
+# English
+
+## Overview
+
+A full-stack campus management platform built with Java 17 + Jakarta Servlet 6.0 + MyBatis 3.5 + embedded Tomcat. Role-based access control for administrators, teachers, and students. Covers student records, course selection, exam/grading, attendance, homework, announcements, and audit logging.
+
+## Tech Stack
+
+| Layer | Stack |
+|-------|-------|
+| Backend | Java 17, Jakarta Servlet 6.0 |
+| ORM | MyBatis 3.5.15 |
+| Frontend | JSP + CSS3 |
+| Database | MySQL 8 |
+| Server | Apache Tomcat 10.1.34 (embedded) |
+| Build | Maven 3.x |
+
+## Roles
+
+- **Admin** — system management, logs, statistics
+- **Teacher** — grade entry, attendance, homework, schedule
+- **Student** — profile, enrollment, grades, homework
+
+## Quick Start
+
+```bash
+# Requirements: JDK 17+, MySQL 8+, Maven 3+
+
+# 1. Create database
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS test DEFAULT CHARACTER SET utf8mb4;"
+
+# 2. Initialize data
+mysql -u root -p test < src/main/resources/db/schema-new.sql
+mysql -u root -p test < src/main/resources/db/seed-data.sql
+
+# 3. Configure connection (default: root/123456)
+# Edit src/main/resources/mybatis-config.xml
+
+# 4. Build & run
+mvnw clean compile exec:java
+
+# 5. Open in browser
+open http://localhost:8080/
+```
+
+## Test Accounts
+
+| Role | Username | Password |
+|------|----------|----------|
+| Admin | admin | 123456 |
+| Teacher | teacher00 | 123456 |
+| Student | 2501330000 | 123456 |
+
+## Project Structure
+
+```
+src/
+├── main/java/com/example/
+│   ├── TomcatLauncher.java     # Embedded Tomcat entry
+│   ├── entity/                 # Domain models
+│   ├── mapper/                 # MyBatis interfaces
+│   ├── servlet/                # Controllers (31)
+│   └── util/                   # Utilities
+├── main/resources/
+│   ├── mybatis-config.xml
+│   ├── com/example/mapper/     # XML mappings
+│   └── db/                     # SQL scripts
+├── main/webapp/
+│   ├── *.jsp                   # Views
+│   ├── scripts/app.js          # JS utilities
+│   ├── styles/ui.css           # Design system
+│   └── WEB-INF/                # Web config
+└── test/java/
+```
+
+## License
 
 MIT License — see [LICENSE](LICENSE).
