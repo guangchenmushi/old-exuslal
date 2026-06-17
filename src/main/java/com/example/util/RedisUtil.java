@@ -14,11 +14,11 @@ import redis.clients.jedis.params.SetParams;
  */
 public class RedisUtil {
     private static final Logger LOGGER = Logger.getLogger(RedisUtil.class.getName());
-    private static JedisPool pool;
+    private static final JedisPool pool;
     private static boolean available;
 
     static {
-        JedisPool p = null;
+        JedisPool p;
         boolean ok = false;
         try {
             JedisPoolConfig config = new JedisPoolConfig();
